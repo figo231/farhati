@@ -164,3 +164,6 @@
 .upload-row.done .ur-bar i{background:#4c7a45}
 .upload-row.fail .ur-bar i{background:#b4462a}
 .ur-pct{text-align:end}
+
+/* ---------- فوتر اللوحة ---------- */
+.admin-foot{padding:18px 26px 26px;display:flex;justify-content:center}

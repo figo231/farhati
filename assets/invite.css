@@ -352,3 +352,9 @@
 /* ---------- فيديو جوه الغاليري ---------- */
 .gal-grid figure.is-video{grid-column:1 / -1;cursor:default}
 .gal-grid figure.is-video video{width:100%;display:block;border-radius:var(--radius,10px);background:#000}
+
+/* ---------- سطر التواصل في آخر الدعوة ---------- */
+.inv-social{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.inv-soc{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.04em;color:var(--muted);text-decoration:none;opacity:.9}
+.inv-soc:hover{color:var(--accent);opacity:1}
+.inv-soc svg{flex:0 0 auto}

@@ -141,3 +141,9 @@
 .site-foot .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
 .site-foot .row .sp{margin-inline-start:auto}
 .site-foot a:hover{color:var(--gold)}
+
+/* ---------- سطر التواصل ---------- */
+.social{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
+.soc{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:11.5px;transition:color .15s}
+.soc:hover{color:var(--gold)}
+.soc svg{opacity:.85}
