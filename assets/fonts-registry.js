@@ -121,10 +121,10 @@
       var dir = 'assets/fonts/' + f.script + '/' + f.slug + '/';
       f.weights.forEach(function (w) {
         if (f.script === 'ar') {
-          out.push(face(f.family, 'normal', w, dir + w + '.woff2', f.rangeAr));
+          out.push(face(f.family, 'normal', w, dir + f.slug + '-' + w + '.woff2', f.rangeAr));
         } else {
-          out.push(face(f.family, 'normal', w, dir + 'latin-' + w + '.woff2', f.rangeLat));
-          if (f.italic) out.push(face(f.family, 'italic', w, dir + 'latin-' + w + '-italic.woff2', f.rangeLat));
+          out.push(face(f.family, 'normal', w, dir + f.slug + '-latin-' + w + '.woff2', f.rangeLat));
+          if (f.italic) out.push(face(f.family, 'italic', w, dir + f.slug + '-latin-' + w + '-italic.woff2', f.rangeLat));
         }
       });
     });

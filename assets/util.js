@@ -108,7 +108,29 @@ window.FH = (function () {
 
   function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
 
+  /* تصغير صورة قبل الرفع — بيرجّع Blob */
+  function compressToBlob(file, maxW, quality) {
+    return new Promise(function (resolve, reject) {
+      if (!/^image\//.test(file.type) || /svg/.test(file.type)) { resolve(file); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, (maxW || 1600) / img.width);
+        var w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('compress failed')); },
+                 file.type === 'image/png' ? 'image/png' : 'image/jpeg', quality || 0.8);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+      img.src = url;
+    });
+  }
+
   return {
+    compressToBlob: compressToBlob,
     slugify: slugify,
     slugFromNames: slugFromNames,
     fmtDateAr: fmtDateAr,

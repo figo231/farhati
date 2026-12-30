@@ -30,6 +30,46 @@ window.api = (function () {
     try { localStorage.setItem(LS_KEY, JSON.stringify(db)); } catch (e) {}
   }
 
+  /* حدود الميديا — رقم واحد بيتغيّر هنا وبيتقري في اللوحة والرسائل */
+  var MEDIA_LIMITS = {
+    imageBytes: 5 * 1024 * 1024,
+    videoBytes: 25 * 1024 * 1024,
+    perInvitation: 20,
+    imageTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
+    videoTypes: ['video/mp4', 'video/quicktime', 'video/webm', 'video/x-m4v']
+  };
+
+  function extOf(name, mime) {
+    var m = String(name || '').match(/\.([a-z0-9]{2,5})$/i);
+    if (m) return m[1].toLowerCase();
+    return ((mime || '').split('/')[1] || 'bin').replace('jpeg', 'jpg');
+  }
+
+  /* رفع بـ XHR عشان نسبة التقدّم تبان */
+  function xhrUpload(url, file, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', url);
+      xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+      xhr.upload.onprogress = function (e) { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.responseText);
+        else reject(new Error(xhr.responseText || ('HTTP ' + xhr.status)));
+      };
+      xhr.onerror = function () { reject(new Error('network')); };
+      xhr.send(file);
+    });
+  }
+
+  /* رسالة عربية مفهومة لأخطاء التخزين */
+  function mediaError(xhr) {
+    var body = '';
+    try { body = xhr.responseText || ''; } catch (e) {}
+    if (xhr.status === 413 || /too large|exceeded the maximum/i.test(body)) return 'too-large';
+    if (xhr.status === 401 || xhr.status === 403 || /row-level security|policy/i.test(body)) return 'denied';
+    return 'upload-failed';
+  }
+
   function httpReq(method, path, body) {
     return fetch(path, {
       method: method,
@@ -159,9 +199,54 @@ window.api = (function () {
     },
 
     media: {
-      upload: function (dataUrl, kind) {
-        if (isHttp) return httpReq('POST', '/api/media', { dataUrl: dataUrl, kind: kind });
-        return Promise.resolve({ url: dataUrl });
+      limits: MEDIA_LIMITS,
+
+      /* رفع ملف حقيقي مع نسبة تقدّم — نفس المسار في الوضعين */
+      upload: function (file, invitationId, kind, onProgress) {
+        if (isHttp) {
+          return xhrUpload('/api/media-raw?invitation=' + encodeURIComponent(invitationId) +
+            '&kind=' + kind + '&ext=' + encodeURIComponent(extOf(file.name, file.type)), file, onProgress)
+            .then(function (r) { return JSON.parse(r); });
+        }
+        return new Promise(function (resolve, reject) {
+          var fr = new FileReader();
+          fr.onprogress = function (e) { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
+          fr.onload = function () {
+            if (onProgress) onProgress(1);
+            resolve({ url: fr.result, path: '', size: file.size, mime: file.type });
+          };
+          fr.onerror = function () { reject(new Error('read failed')); };
+          fr.readAsDataURL(file);
+        });
+      },
+
+      add: function (invitationId, m) {
+        if (isHttp) return httpReq('POST', '/api/media-row', Object.assign({ invitation_id: invitationId }, m));
+        var db = lsLoad();
+        var pos = db.media.filter(function (x) { return x.invitation_id === invitationId; }).length;
+        var row = { id: uid('md'), invitation_id: invitationId, kind: m.kind, url: m.url, path: m.path || '',
+                    size: m.size || 0, mime: m.mime || '', position: pos };
+        db.media.push(row);
+        lsSave(db);
+        return Promise.resolve(row);
+      },
+
+      remove: function (row) {
+        if (isHttp) return httpReq('DELETE', '/api/media?id=' + encodeURIComponent(row.id));
+        var db = lsLoad();
+        db.media = db.media.filter(function (x) { return x.id !== row.id; });
+        lsSave(db);
+        return Promise.resolve({ ok: true });
+      },
+
+      reorder: function (ids) {
+        if (isHttp) return httpReq('PATCH', '/api/media-order', { ids: ids });
+        var db = lsLoad();
+        ids.forEach(function (id, i) {
+          db.media.forEach(function (m) { if (m.id === id) m.position = i; });
+        });
+        lsSave(db);
+        return Promise.resolve({ ok: true });
       }
     },
 
@@ -174,12 +259,16 @@ window.api = (function () {
 
   function decorate(db, v) {
     var client = db.clients.filter(function (c) { return c.id === v.client_id; })[0] || null;
-    var photos = db.media.filter(function (m) { return m.invitation_id === v.id; })
-      .sort(function (a, b) { return a.position - b.position; }).map(function (m) { return m.url; });
+    var rows = db.media.filter(function (m) { return m.invitation_id === v.id; })
+      .sort(function (a, b) { return a.position - b.position; });
     return Object.assign({}, v, {
       client_name: client ? client.name : '',
       client_active: client ? client.active !== false : true,
-      photos: photos
+      photos: rows.map(function (m) { return m.url; }),
+      media: rows.map(function (m) {
+        return { id: m.id, kind: m.kind || 'photo', url: m.url, path: m.path || '',
+                 size: m.size || 0, mime: m.mime || '', position: m.position || 0 };
+      })
     });
   }
 
@@ -225,16 +314,20 @@ window.api = (function () {
 
   function sbDecorate(v) {
     if (!v) return null;
-    var photos = (v.invitation_media || []).filter(function (m) { return m.kind === 'photo'; })
-      .sort(function (a, b) { return (a.position || 0) - (b.position || 0); }).map(function (m) { return m.url; });
+    var rows = (v.invitation_media || []).slice()
+      .sort(function (a, b) { return (a.position || 0) - (b.position || 0); });
     return Object.assign({}, v, {
       client_name: v.clients ? v.clients.name : '',
       client_active: v.clients ? v.clients.active !== false : true,
-      photos: photos
+      photos: rows.map(function (m) { return m.url; }),
+      media: rows.map(function (m) {
+        return { id: m.id, kind: m.kind || 'photo', url: m.url, path: m.path || '',
+                 size: m.size_bytes || 0, mime: m.mime || '', position: m.position || 0 };
+      })
     });
   }
 
-  var INV_SELECT = '*,invitation_media(kind,url,position)';
+  var INV_SELECT = '*,invitation_media(id,kind,url,path,size_bytes,mime,position)';
 
   var supabase = {
     mode: 'supabase',
@@ -336,18 +429,61 @@ window.api = (function () {
     },
 
     media: {
-      upload: function (dataUrl, kind) {
-        var blob = dataUrlToBlob(dataUrl);
-        var ext = (blob.type.split('/')[1] || 'bin').replace('jpeg', 'jpg');
-        var path = (kind || 'photo') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-        return fetch(sbBase() + '/storage/v1/object/' + cfg.storageBucket + '/' + path, {
-          method: 'POST',
-          headers: sbHeaders({ 'Content-Type': blob.type, 'x-upsert': 'false' }),
-          body: blob
-        }).then(function (r) {
-          if (!r.ok) throw new Error('upload failed: HTTP ' + r.status);
-          return { url: sbBase() + '/storage/v1/object/public/' + cfg.storageBucket + '/' + path };
+      limits: MEDIA_LIMITS,
+
+      /* الرفع داخل مجلد الدعوة نفسه: <invitation_id>/<kind>-<rand>.<ext> */
+      upload: function (file, invitationId, kind, onProgress) {
+        var ext = extOf(file.name, file.type);
+        var path = invitationId + '/' + kind + '-' + Date.now().toString(36) + '-' +
+                   Math.random().toString(36).slice(2, 8) + '.' + ext;
+        return new Promise(function (resolve, reject) {
+          var xhr = new XMLHttpRequest();
+          xhr.open('POST', sbBase() + '/storage/v1/object/' + cfg.storageBucket + '/' + path);
+          var h = sbHeaders({ 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' });
+          Object.keys(h).forEach(function (k) { xhr.setRequestHeader(k, h[k]); });
+          xhr.upload.onprogress = function (e) { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
+          xhr.onload = function () {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              resolve({ url: sbBase() + '/storage/v1/object/public/' + cfg.storageBucket + '/' + path,
+                        path: path, size: file.size, mime: file.type });
+            } else {
+              reject(new Error(mediaError(xhr)));
+            }
+          };
+          xhr.onerror = function () { reject(new Error('network')); };
+          xhr.send(file);
         });
+      },
+
+      add: function (invitationId, m) {
+        return sbFetch('/rest/v1/invitation_media', {
+          method: 'POST',
+          body: { invitation_id: invitationId, kind: m.kind, url: m.url, path: m.path, size_bytes: m.size,
+                  mime: m.mime, position: m.position || 0 },
+          headers: { Prefer: 'return=representation' }
+        }).then(function (rows) { return rows && rows[0]; });
+      },
+
+      remove: function (row) {
+        var del = row.path
+          ? fetch(sbBase() + '/storage/v1/object/' + cfg.storageBucket + '/' + row.path, {
+              method: 'DELETE', headers: sbHeaders({})
+            }).catch(function () {})
+          : Promise.resolve();
+        return del.then(function () {
+          return sbFetch('/rest/v1/invitation_media?id=eq.' + encodeURIComponent(row.id), { method: 'DELETE' });
+        });
+      },
+
+      reorder: function (ids, rows) {
+        var byId = {};
+        (rows || []).forEach(function (r) { byId[r.id] = r; });
+        return ids.reduce(function (p, id, i) {
+          return p.then(function () {
+            return sbFetch('/rest/v1/invitation_media?id=eq.' + encodeURIComponent(id),
+              { method: 'PATCH', body: { position: i } });
+          });
+        }, Promise.resolve());
       }
     },
 

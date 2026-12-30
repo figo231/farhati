@@ -291,6 +291,140 @@
       '<div class="font-grid" dir="ltr">' + en.map(card).join('') + '</div>';
   }
 
+  var compressToBlob = FH.compressToBlob;
+
+  /* ---------------- مكتبة الميديا ---------------- */
+  function fmtSize(bytes) {
+    if (!bytes) return '—';
+    if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' ك.ب';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' م.ب';
+  }
+
+  function mediaKindLabel(item) {
+    var mime = item.mime || '';
+    if (item.kind === 'video') return 'فيديو · ' + (mime.split('/')[1] || 'mp4').toUpperCase();
+    return 'صورة · ' + (mime.split('/')[1] || 'jpg').replace('jpeg', 'JPG').toUpperCase();
+  }
+
+  function mediaCard(d) {
+    var L = api.media.limits;
+    var items = d.media || [];
+    var rows = items.map(function (m, i) {
+      var thumb = m.kind === 'video'
+        ? '<video src="' + m.url + '" muted playsinline preload="metadata"></video><span class="mv-badge">▶</span>'
+        : '<img src="' + m.url + '" alt="" loading="lazy">';
+      return '<div class="media-row" data-media="' + m.id + '">' +
+        '<div class="mv-thumb">' + thumb + '</div>' +
+        '<div class="mv-meta"><b>' + mediaKindLabel(m) + '</b><span>' + fmtSize(m.size) + '</span></div>' +
+        '<div class="mv-actions">' +
+          '<button type="button" data-act="media-up" data-id="' + m.id + '"' + (i === 0 ? ' disabled' : '') + ' title="لأعلى">↑</button>' +
+          '<button type="button" data-act="media-down" data-id="' + m.id + '"' + (i === items.length - 1 ? ' disabled' : '') + ' title="لأسفل">↓</button>' +
+          '<button type="button" class="danger" data-act="media-del" data-id="' + m.id + '" title="امسح">×</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="card" id="mediaCard">' +
+      '<h3>مكتبة الميديا</h3>' +
+      '<p class="hint">صور لحد ' + (L.imageBytes / 1048576) + ' ميجا (JPG، PNG، WebP)، فيديو لحد ' +
+        (L.videoBytes / 1048576) + ' ميجا (MP4، MOV، WebM)، وبحد أقصى ' + L.perInvitation +
+        ' عنصر للدعوة. الترتيب هنا هو ترتيب ظهورها في الدعوة.</p>' +
+      '<div class="media-head">' +
+        '<label class="upload big"><input type="file" id="mediaFiles" accept="' +
+          L.imageTypes.concat(L.videoTypes).join(',') + '" multiple hidden>+ ارفع صور أو فيديو</label>' +
+        '<span class="media-count" id="mediaCount">' + items.length + ' / ' + L.perInvitation + '</span>' +
+      '</div>' +
+      '<div class="media-list" id="mediaList">' + (rows || '<p class="hint">مفيش ميديا لسه — الدعوة بتشتغل عادي من غيرها.</p>') + '</div>' +
+      '<div class="upload-queue" id="uploadQueue"></div>' +
+    '</div>';
+  }
+
+  function mediaLimitError(file, kind, count) {
+    var L = api.media.limits;
+    if (count >= L.perInvitation) return 'وصلت لحد ' + L.perInvitation + ' عنصر للدعوة — امسح حاجة قبل ما ترفع.';
+    if (kind === 'photo' && L.imageTypes.indexOf(file.type) === -1) return 'الصور المسموحة: JPG، PNG، WebP، AVIF. الملف ده نوعه مش مدعوم.';
+    if (kind === 'video' && L.videoTypes.indexOf(file.type) === -1) return 'الفيديو المسموح: MP4، MOV، WebM. الملف ده نوعه مش مدعوم.';
+    if (kind === 'photo' && file.size > L.imageBytes) return 'الصورة ' + (file.size / 1048576).toFixed(1) + ' ميجا — الحد ' + (L.imageBytes / 1048576) + ' ميجا. صغّرها وارفعها تاني.';
+    if (kind === 'video' && file.size > L.videoBytes) return 'الفيديو ' + (file.size / 1048576).toFixed(1) + ' ميجا — الحد ' + (L.videoBytes / 1048576) + ' ميجا. قصّره أو اضغطه وارفع تاني.';
+    return '';
+  }
+
+  function uploadErrorText(err) {
+    var m = (err && err.message) || '';
+    if (m === 'too-large') return 'التخزين رفض الملف لأنه أكبر من الحد المسموح.';
+    if (m === 'denied') return 'التخزين رفض الرفع — صلاحيات الحساب مش مظبوطة.';
+    return 'الرفع فشل — جرّب تاني.';
+  }
+
+  /* الدعوة لازم يكون ليها id قبل ما الميديا تترفع في مجلدها */
+  function ensureSaved() {
+    if (state.draft.id) return Promise.resolve(state.draft.id);
+    var payload = Object.assign({}, state.draft);
+    if (!payload.client_id) payload.client_id = null;
+    if (!payload.template_id) payload.template_id = 'wedding';
+    if (!payload.event_type) payload.event_type = 'wedding';
+    delete payload.id; delete payload.created_at; delete payload.updated_at; delete payload.client_name;
+    delete payload.photos; delete payload.media;
+    if (!payload.slug) payload.slug = FH.slugFromNames(payload.name1, payload.name2);
+    return api.invitations.create(payload).then(function (v) {
+      state.isNew = false;
+      state.draft = withDefaults(v);
+      return loadAll().then(function () { return state.draft.id; });
+    });
+  }
+
+  function wireMedia() {
+    var input = $('mediaFiles');
+    if (input) input.onchange = function (e) {
+      var files = Array.prototype.slice.call(e.target.files || []);
+      e.target.value = '';
+      if (!files.length) return;
+      var queue = $('uploadQueue');
+      ensureSaved().then(function (invId) {
+        return files.reduce(function (p, file) {
+          return p.then(function () {
+            var kind = /^video\//.test(file.type) ? 'video' : 'photo';
+            var count = (state.draft.media || []).length;
+            var err = mediaLimitError(file, kind, count);
+            if (err) { toast(err, 'error'); return; }
+            var row = document.createElement('div');
+            row.className = 'upload-row';
+            row.innerHTML = '<div class="ur-name">' + file.name + '</div>' +
+              '<div class="ur-bar"><i></i></div><div class="ur-pct">0%</div>';
+            queue.appendChild(row);
+            var bar = row.querySelector('i'), pct = row.querySelector('.ur-pct');
+            return api.media.upload(file, invId, kind, function (v) {
+              var pc = Math.round(v * 100);
+              bar.style.width = pc + '%';
+              pct.textContent = pc + '%';
+            }).then(function (res) {
+              return api.media.add(invId, { kind: kind, url: res.url, path: res.path, size: res.size, mime: res.mime });
+            }).then(function (saved) {
+              state.draft.media = (state.draft.media || []).concat([{
+                id: saved.id, kind: kind, url: saved.url, path: saved.path || '',
+                size: saved.size || file.size, mime: saved.mime || file.type
+              }]);
+              state.draft.photos = (state.draft.photos || []).concat([resUrl(saved)]);
+              row.classList.add('done');
+              pct.textContent = 'تم';
+            }).catch(function (err2) {
+              row.classList.add('fail');
+              pct.textContent = 'فشل';
+              toast(uploadErrorText(err2), 'error');
+            });
+          });
+        }, Promise.resolve());
+      }).then(function () {
+        renderEditor();
+        pushPreview();
+      }).catch(function (err3) {
+        toast(uploadErrorText(err3), 'error');
+      });
+    };
+  }
+
+  function resUrl(row) { return row.url || ''; }
+
   /* ---------------- المحرر ---------------- */
   function renderEditor() {
     var d = state.draft;
@@ -351,24 +485,19 @@
       typographyPanel(d) +
 
       '<div class="card">' +
-        '<h3>الصور والفيديو والموسيقى</h3>' +
+        '<h3>الغلاف والموسيقى</h3>' +
         '<div class="form-grid">' +
           '<div class="field"><label>' + t('admin.editor.cover') + '</label>' +
             '<div class="thumbs">' + (d.cover_url ? '<div class="thumb"><img src="' + d.cover_url + '"><button data-act="clear-cover">×</button></div>' : '') +
             '<label class="upload"><input type="file" accept="image/*" id="coverFile" hidden>ارفع صورة الغلاف</label></div>' +
           '</div>' +
-          '<div class="field"><label>' + t('admin.editor.gallery') + '</label>' +
-            '<div class="thumbs" id="galleryThumbs">' + (d.photos || []).map(function (u, i) {
-              return '<div class="thumb"><img src="' + u + '"><button data-act="del-photo" data-i="' + i + '">×</button></div>';
-            }).join('') + '<label class="upload"><input type="file" accept="image/*" multiple id="galleryFiles" hidden>ارفع صور</label></div>' +
-          '</div>' +
           '<div class="row2">' +
-            '<div class="field"><label>' + t('admin.editor.video') + '</label><input type="url" dir="ltr" data-bind="video_url" value="' + (d.video_url || '') + '"></div>' +
             '<div class="field"><label>' + t('admin.editor.music.url') + '</label><input type="url" dir="ltr" data-bind="music_url" value="' + (d.music_url || '') + '"></div>' +
           '</div>' +
           '<div class="field"><label><input type="checkbox" data-bind="music_enabled" ' + (d.music_enabled ? 'checked' : '') + '> ' + t('admin.editor.music') + '</label></div>' +
         '</div>' +
-      '</div>';
+      '</div>' +
+      mediaCard(d);
 
     var studio = renderStudio(d);
 
@@ -399,6 +528,7 @@
       '</div>';
 
     bindEditor();
+    wireMedia();
     pushPreview();
   }
 
@@ -478,27 +608,16 @@
     if (cover) cover.onchange = function (e) {
       var f = e.target.files[0];
       if (!f) return;
-      compressImage(f, 1500, 0.78).then(function (dataUrl) {
-        return api.media.upload(dataUrl, 'photo');
+      if (f.size > api.media.limits.imageBytes) { toast('صورة الغلاف أكبر من ' + (api.media.limits.imageBytes / 1048576) + ' ميجا.', 'error'); return; }
+      ensureSaved().then(function (invId) {
+        return compressToBlob(f, 1500, 0.78).then(function (blob) {
+          return api.media.upload(blob, invId, 'cover', function () {});
+        });
       }).then(function (res) {
         state.draft.cover_url = res.url;
         renderEditor();
         pushPreview();
-      }).catch(function () { toast(t('toast.error'), 'error'); });
-    };
-
-    var gallery = $('galleryFiles');
-    if (gallery) gallery.onchange = function (e) {
-      var files = Array.prototype.slice.call(e.target.files).slice(0, 8);
-      files.reduce(function (p, f) {
-        return p.then(function () {
-          return compressImage(f, 1300, 0.75)
-            .then(function (d) { return api.media.upload(d, 'photo'); })
-            .then(function (res) { state.draft.photos.push(res.url); });
-        });
-      }, Promise.resolve()).then(function () {
-        renderEditor(); pushPreview();
-      });
+      }).catch(function (err) { toast(uploadErrorText(err), 'error'); });
     };
 
     document.querySelectorAll('[data-theme]').forEach(function (el) {
@@ -576,6 +695,8 @@
     if (!payload.template_id) payload.template_id = 'classic-romantic';
     if (!payload.event_type) payload.event_type = 'wedding';
     delete payload.id; delete payload.created_at; delete payload.updated_at; delete payload.client_name;
+    // الميديا بتتدار من مكتبة الميديا (صفوف invitation_media) — مش بتتبعت مع الحفظ
+    delete payload.photos; delete payload.media;
     if (state.isNew) {
       if (!payload.slug) payload.slug = FH.slugFromNames(payload.name1, payload.name2);
       api.invitations.create(payload).then(function (v) {
@@ -662,7 +783,28 @@
       pushPreview();
     }
     if (act === 'clear-cover') { state.draft.cover_url = ''; renderEditor(); pushPreview(); }
-    if (act === 'del-photo') { state.draft.photos.splice(Number(el.dataset.i), 1); renderEditor(); pushPreview(); }
+    if (act === 'media-del') {
+      var mid = el.dataset.id;
+      var item = (state.draft.media || []).filter(function (m) { return m.id === mid; })[0];
+      if (!item) return;
+      if (!confirm('تمسح الملف ده من الدعوة ومن التخزين؟')) return;
+      api.media.remove(item).then(function () {
+        state.draft.media = (state.draft.media || []).filter(function (m) { return m.id !== mid; });
+        state.draft.photos = (state.draft.media || []).map(function (m) { return m.url; });
+        renderEditor(); pushPreview(); toast('اتمسح');
+      }).catch(function (err) { toast(uploadErrorText(err), 'error'); });
+    }
+    if (act === 'media-up' || act === 'media-down') {
+      var list = (state.draft.media || []).slice();
+      var idx = list.map(function (m) { return m.id; }).indexOf(el.dataset.id);
+      var to = act === 'media-up' ? idx - 1 : idx + 1;
+      if (idx < 0 || to < 0 || to >= list.length) return;
+      var tmp = list[idx]; list[idx] = list[to]; list[to] = tmp;
+      state.draft.media = list;
+      state.draft.photos = list.map(function (m) { return m.url; });
+      renderEditor(); pushPreview();
+      api.media.reorder(list.map(function (m) { return m.id; }), list).catch(function () { toast(t('toast.error'), 'error'); });
+    }
 
     if (act && act.indexOf('sec-') === 0) {
       var i = Number(el.dataset.i);

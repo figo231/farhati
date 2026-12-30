@@ -348,3 +348,7 @@
 .inv-page.thumb-mode .closing{display:none}
 .inv-page.thumb-mode .countdown{margin-top:18px}
 .inv-page.thumb-mode .details{margin-top:20px}
+
+/* ---------- فيديو جوه الغاليري ---------- */
+.gal-grid figure.is-video{grid-column:1 / -1;cursor:default}
+.gal-grid figure.is-video video{width:100%;display:block;border-radius:var(--radius,10px);background:#000}
