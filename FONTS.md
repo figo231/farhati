@@ -55,10 +55,11 @@
 
 **العربية واللاتيني:** كل عائلة عربية بتشحن المقطع العربي بس؛ النص اللاتيني جوه الدعوة بيتعرض بعائلة إنجليزي مختارة معاها (الـ stack في `cssVars`). عشان كده مفيش ملفات لاتيني مكرّرة جوه `ar/`.
 
-**التنظيم:**
+**التنظيم:** كل اسم ملف بيبدأ باسم عائلته، فمفيش اسمين متكررين في البيلد (ده كان بيسبب مشكلة في الرفع).
+
 ```
-assets/fonts/ar/<slug>/<weight>.woff2              ← المقطع العربي
-assets/fonts/en/<slug>/latin-<weight>.woff2        ← إنجليزي
-assets/fonts/en/<slug>/latin-<weight>-italic.woff2 ← مائل (لو العائلة عندها)
+assets/fonts/ar/<slug>/<slug>-<weight>.woff2                 ← المقطع العربي
+assets/fonts/en/<slug>/<slug>-latin-<weight>.woff2           ← إنجليزي
+assets/fonts/en/<slug>/<slug>-latin-<weight>-italic.woff2    ← مائل (لو العائلة عندها)
 assets/fonts/licenses/<slug>.txt                   ← نص الترخيص
 ```
