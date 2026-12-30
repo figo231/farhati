@@ -167,3 +167,9 @@
 
 /* ---------- فوتر اللوحة ---------- */
 .admin-foot{padding:18px 26px 26px;display:flex;justify-content:center}
+
+/* أزرار التراجع والإعادة */
+.btn.hist{background:#fff;border:1px solid #e2dbcd;color:#5b5347;font-size:13px;padding:9px 14px;border-radius:10px}
+.btn.hist:hover:not(:disabled){background:#faf7f0;border-color:#cfc4ae}
+.btn.hist:disabled{opacity:.42;cursor:not-allowed;background:#f6f3ec}
+.btn:disabled{opacity:.45;cursor:not-allowed}

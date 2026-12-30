@@ -12,6 +12,7 @@ window.FH_SEED = {
     {
       id: 'inv_yousef', client_id: 'cl_yousef', slug: 'yousef-salma', template_id: 'classic-romantic',
       event_type: 'wedding', name1: 'يوسف المنشاوي', name2: 'سلمى الشريف',
+      name1_en: 'Yousef El-Menshawi', name2_en: 'Salma El-Sherif',
       tagline: '', starts_at: '2027-05-10T19:00:00+03:00', timezone: 'Africa/Cairo',
       venue: 'قاعة النيل بلازا — فندق سوفيتيل', address: 'كورنيش النيل، الجيزة، أمام مبنى الإذاعة',
       map_url: 'https://www.google.com/maps/search/?api=1&query=30.0150,31.2200',

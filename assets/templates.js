@@ -258,7 +258,9 @@ window.FH_TEMPLATES = [
       .inv-page .btn:hover{background:var(--accent);color:#f4efe6}
     `,
     demo: { name1: 'علي حمدي', name2: 'فرح إبراهيم', starts_at: '2027-04-23T19:00:00+02:00', venue: 'قاعة البستان', address: 'مدينة نصر، القاهرة', message: 'هدوء، دفء، وحضوركم.' }
-  }
+  },
+  /* 16 — بريميوم: على مستوى المرجع */
+  
 ];
 
 window.FH_DEFAULT_SECTIONS = ['hero', 'countdown', 'cover', 'details', 'gallery', 'message', 'calendar', 'closing'];

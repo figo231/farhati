@@ -346,53 +346,7 @@
   }
 
   /* ---------- زخارف القالب البريميوم ---------- */
-  function premiumDecor(inv) {
-    var hero = document.querySelector('.hero');
-    if (!hero || hero.getAttribute('data-decor')) return;
-    hero.setAttribute('data-decor', '1');
 
-    if (inv.cover_url) document.body.style.setProperty('--cover', 'url("' + inv.cover_url + '")');
-
-    // دبلتين متشابكتين
-    var rings = document.createElement('div');
-    rings.className = 'pr-rings';
-    rings.innerHTML = '<svg viewBox="0 0 120 60" width="74" height="37" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' +
-      '<circle cx="45" cy="30" r="21"/><circle cx="75" cy="30" r="21"/></svg>';
-    hero.insertBefore(rings, hero.firstChild);
-
-    // زخرفة نباتية خطية أعلى اليمين
-    var leaf = document.createElement('div');
-    leaf.className = 'pr-leaf';
-    leaf.innerHTML = '<svg viewBox="0 0 120 150" width="86" height="108" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">' +
-      '<path d="M8 148C34 118 58 92 96 66"/><path d="M40 116c-14-6-20-18-16-30 14 2 22 12 24 26"/>' +
-      '<path d="M62 96c-4-16 2-28 14-34 6 14 2 26-10 36"/><path d="M84 74c-2-16 6-26 20-30 2 14-6 25-18 31"/>' +
-      '<circle cx="100" cy="24" r="7"/><circle cx="112" cy="40" r="4"/></svg>';
-    hero.appendChild(leaf);
-
-    // ورق بيتساقط
-    var petals = document.createElement('div');
-    petals.className = 'pr-petals';
-    for (var i = 0; i < 8; i++) {
-      var p = document.createElement('i');
-      p.style.setProperty('--x', (6 + Math.random() * 88).toFixed(1) + '%');
-      p.style.setProperty('--d', (15 + Math.random() * 8).toFixed(1) + 's');
-      p.style.setProperty('--dl', (-Math.random() * 18).toFixed(1) + 's');
-      p.style.setProperty('--s', (5 + Math.random() * 5).toFixed(1) + 'px');
-      petals.appendChild(p);
-    }
-    hero.appendChild(petals);
-
-    // زر «استكشف تفاصيل الدعوة» — بينزل لقسم العد التنازلي
-    var cta = document.createElement('button');
-    cta.type = 'button';
-    cta.className = 'pr-cta';
-    cta.innerHTML = '<span>' + i18n.t('invite.explore') + '</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-    cta.onclick = function () {
-      var target = document.querySelector('.countdown') || document.querySelector('[data-section="details"]');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    hero.appendChild(cta);
-  }
 
   function openLightbox(url) {
     $('lightboxImg').src = url;
@@ -512,7 +466,7 @@
     }
 
     startCountdown(inv.starts_at);
-    if (document.body.getAttribute('data-layout') === 'premium') premiumDecor(inv);
+
     observeSections();
     if (document.body.classList.contains('thumb-mode')) {
       [].forEach.call(document.querySelectorAll('[data-section]'), function (n) { n.classList.add('in'); });

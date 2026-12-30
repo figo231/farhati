@@ -19,6 +19,81 @@
 
   var t = function (k) { return i18n.t(k); };
 
+  /* ============================================================
+     التراجع والإعادة — تاريخ ٥٠ خطوة على مسودة الدعوة
+     ============================================================ */
+  var hist = { list: [], i: -1, limit: 50, applying: false, lastKey: null, lastAt: 0 };
+
+  function snap() {
+    if (!state.draft) return null;
+    try { return JSON.stringify(state.draft); } catch (e) { return null; }
+  }
+
+  function resetHistory() {
+    var s = snap();
+    hist.list = s ? [s] : [];
+    hist.i = s ? 0 : -1;
+    hist.lastKey = null;
+    hist.lastAt = 0;
+    updateHistButtons();
+  }
+
+  /* key: اسم الحقل — التعديلات المتتابعة على نفس الحقل في أقل من ٩٠٠ms بتتحسب خطوة واحدة */
+  function pushHistory(key) {
+    if (hist.applying || !state.draft) return;
+    var s = snap();
+    if (!s) return;
+    var now = Date.now();
+    if (key && key === hist.lastKey && now - hist.lastAt < 900 && hist.i >= 0) {
+      hist.list[hist.i] = s;
+      hist.lastAt = now;
+      updateHistButtons();
+      return;
+    }
+    if (hist.list[hist.i] === s) return;
+    hist.list = hist.list.slice(0, hist.i + 1);      /* أي تعديل جديد بعد تراجع بيمسح الإعادة */
+    hist.list.push(s);
+    if (hist.list.length > hist.limit + 1) hist.list.shift();
+    hist.i = hist.list.length - 1;
+    hist.lastKey = key || null;
+    hist.lastAt = now;
+    updateHistButtons();
+  }
+
+  function restoreAt(i) {
+    if (i < 0 || i >= hist.list.length) return;
+    hist.applying = true;
+    hist.i = i;
+    hist.lastKey = null;
+    try {
+      state.draft = withDefaults(JSON.parse(hist.list[i]));
+    } catch (e) { hist.applying = false; return; }
+    renderEditor();
+    pushPreview();
+    hist.applying = false;
+    updateHistButtons();
+  }
+
+  function undo() {
+    if (state.view !== 'editor') return;
+    if (hist.i > 0) restoreAt(hist.i - 1);
+  }
+
+  function redo() {
+    if (state.view !== 'editor') return;
+    if (hist.i < hist.list.length - 1) restoreAt(hist.i + 1);
+  }
+
+  function updateHistButtons() {
+    var u = document.querySelector('[data-act="undo"]');
+    var r = document.querySelector('[data-act="redo"]');
+    var canUndo = hist.i > 0;
+    var canRedo = hist.i < hist.list.length - 1;
+    if (u) { u.disabled = !canUndo; u.setAttribute('aria-disabled', String(!canUndo)); }
+    if (r) { r.disabled = !canRedo; r.setAttribute('aria-disabled', String(!canRedo)); }
+  }
+
+
   /* ---------------- توست ---------------- */
   function toast(msg, kind) {
     var el = document.createElement('div');
@@ -415,6 +490,7 @@
           });
         }, Promise.resolve());
       }).then(function () {
+        pushHistory();
         renderEditor();
         pushPreview();
       }).catch(function (err3) {
@@ -510,6 +586,8 @@
           '</div>' +
           (state.tab === 'quick' ? quick : studio) +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">' +
+            '<button class="btn hist" data-act="undo" disabled title="تراجع (Ctrl+Z)">↶ تراجع</button>' +
+            '<button class="btn hist" data-act="redo" disabled title="إعادة (Ctrl+Shift+Z)">↷ إعادة</button>' +
             '<button class="btn primary" data-act="save">' + t('common.save') + '</button>' +
             '<button class="btn ghost" data-act="publish">' + (d.published ? t('admin.editor.unpublish') : t('admin.editor.publish')) + '</button>' +
             (d.id ? '<button class="btn ghost" data-act="copy" data-slug="' + d.slug + '">' + t('admin.inv.copy') + '</button>' +
@@ -529,6 +607,7 @@
 
     bindEditor();
     wireMedia();
+    updateHistButtons();
     pushPreview();
   }
 
@@ -598,6 +677,7 @@
         else if (key === 'starts_at') state.draft.starts_at = fromLocal(el.value);
         else if (key === 'duration_hours' || key === 'reminder_hours') state.draft[key] = Number(el.value);
         else state.draft[key] = el.value;
+        pushHistory('bind:' + key);
         if (key === 'template_id' || key === 'name1') renderEditor();
         pushPreview();
       };
@@ -615,6 +695,7 @@
         });
       }).then(function (res) {
         state.draft.cover_url = res.url;
+        pushHistory();
         renderEditor();
         pushPreview();
       }).catch(function (err) { toast(uploadErrorText(err), 'error'); });
@@ -624,6 +705,7 @@
       el.addEventListener('change', function () {
         state.draft.theme = state.draft.theme || {};
         state.draft.theme[el.dataset.theme] = el.value;
+        pushHistory('theme:' + el.dataset.theme);
         if (el.dataset.theme === 'anim') renderEditor();
         pushPreview();
       });
@@ -636,6 +718,7 @@
         var sec = state.draft.sections[i];
         sec.props = sec.props || {};
         sec.props[prop] = el.type === 'checkbox' ? el.checked : el.value;
+        pushHistory('sec:' + i + ':' + prop);
         pushPreview();
       });
     });
@@ -650,6 +733,7 @@
         typo.pairing = typo.pairing || 'custom';
         state.draft.theme = state.draft.theme || {};
         state.draft.theme.typography = typo;
+        pushHistory('typo:' + slot + ':' + prop);
         if (prop === 'font') renderEditor();
         pushPreview();
       });
@@ -659,6 +743,7 @@
       b.addEventListener('click', function () {
         state.draft.theme = state.draft.theme || {};
         state.draft.theme.typography = FH_FONTS.defaultTypography(b.dataset.pairing);
+        pushHistory();
         renderEditor();
         pushPreview();
       });
@@ -703,13 +788,13 @@
         state.isNew = false;
         state.draft = withDefaults(v);
         toast(t('toast.saved'));
-        return loadAll().then(function () { renderEditor(); });
+        return loadAll().then(function () { resetHistory(); renderEditor(); });
       }).catch(function (e) { toast(e.message || t('toast.error'), 'error'); });
     } else {
       api.invitations.update(state.draft.id, payload).then(function (v) {
         state.draft = withDefaults(v);
         toast(t('toast.saved'));
-        return loadAll().then(function () { renderEditor(); });
+        return loadAll().then(function () { resetHistory(); renderEditor(); });
       }).catch(function (e) { toast(e.message || t('toast.error'), 'error'); });
     }
   }
@@ -723,7 +808,7 @@
     api.invitations.setPublished(state.draft.id, next).then(function (v) {
       state.draft = withDefaults(v);
       toast(next ? t('toast.published') : t('toast.unpublished'));
-      return loadAll().then(function () { renderEditor(); });
+      return loadAll().then(function () { resetHistory(); renderEditor(); });
     }).catch(function () { toast(t('toast.error'), 'error'); });
   }
 
@@ -757,6 +842,7 @@
         state.isNew = false;
         state.view = 'editor';
         state.tab = 'quick';
+        resetHistory();
         render();
       });
     }
@@ -771,6 +857,8 @@
     if (act === 'client-toggle') {
       api.clients.update(el.dataset.id, { active: !el.dataset.active }).then(loadAll);
     }
+    if (act === 'undo') { undo(); return; }
+    if (act === 'redo') { redo(); return; }
     if (act === 'save') save();
     if (act === 'publish') publish();
     if (act === 'back') { state.view = 'invitations'; render(); }
@@ -779,10 +867,11 @@
       if (state.isNew) state.draft.sections = FH_SECTIONS.defaultSections();
       state.draft.theme = {};
       state.draft.theme.typography = FH_FONTS.defaultTypography((templateById(el.dataset.id) || {}).pairing || 'luxury');
+      pushHistory();
       renderEditor();
       pushPreview();
     }
-    if (act === 'clear-cover') { state.draft.cover_url = ''; renderEditor(); pushPreview(); }
+    if (act === 'clear-cover') { state.draft.cover_url = ''; pushHistory(); renderEditor(); pushPreview(); }
     if (act === 'media-del') {
       var mid = el.dataset.id;
       var item = (state.draft.media || []).filter(function (m) { return m.id === mid; })[0];
@@ -791,7 +880,7 @@
       api.media.remove(item).then(function () {
         state.draft.media = (state.draft.media || []).filter(function (m) { return m.id !== mid; });
         state.draft.photos = (state.draft.media || []).map(function (m) { return m.url; });
-        renderEditor(); pushPreview(); toast('اتمسح');
+        pushHistory(); renderEditor(); pushPreview(); toast('اتمسح');
       }).catch(function (err) { toast(uploadErrorText(err), 'error'); });
     }
     if (act === 'media-up' || act === 'media-down') {
@@ -802,7 +891,7 @@
       var tmp = list[idx]; list[idx] = list[to]; list[to] = tmp;
       state.draft.media = list;
       state.draft.photos = list.map(function (m) { return m.url; });
-      renderEditor(); pushPreview();
+      pushHistory(); renderEditor(); pushPreview();
       api.media.reorder(list.map(function (m) { return m.id; }), list).catch(function () { toast(t('toast.error'), 'error'); });
     }
 
@@ -815,23 +904,36 @@
       if (act === 'sec-hide') secs[i].hidden = !secs[i].hidden;
       if (act === 'sec-del') secs.splice(i, 1);
       if (act === 'sec-add') secs.push(FH_SECTIONS.newSection(el.dataset.type));
+      pushHistory();
       renderEditor();
       pushPreview();
     }
-    if (act === 'theme-reset') { state.draft.theme = {}; renderEditor(); pushPreview(); }
+    if (act === 'theme-reset') { state.draft.theme = {}; pushHistory(); renderEditor(); pushPreview(); }
     if (act === 'typo-reset') {
       state.draft.theme = state.draft.theme || {};
       delete state.draft.theme.typography;
+      pushHistory();
       renderEditor();
       pushPreview();
     }
   });
 
+  document.addEventListener('keydown', function (e) {
+    if (state.view !== 'editor') return;
+    var mod = e.ctrlKey || e.metaKey;
+    if (!mod) return;
+    var k = (e.key || '').toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); return; }
+    if ((k === 'z' && e.shiftKey) || k === 'y') { e.preventDefault(); redo(); return; }
+  });
+
   $('newInvBtn').onclick = function () {
+    /* الدعوة الجديدة بتبدأ بتاريخ فاضي */
     state.draft = blankInvitation();
     state.isNew = true;
     state.view = 'editor';
     state.tab = 'quick';
+    resetHistory();
     render();
   };
 
