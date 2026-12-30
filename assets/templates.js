@@ -1,154 +1,264 @@
 /* ============================================================
-   حزمة القوالب — ستة قوالب، كل واحد "preset": ثيم + ترتيب أقسام
-   القالب مش صفحة تانية: هو بس قيم أولية لسجل الدعوة.
+   حزمة القوالب — 15 قالب، كل واحد: تركيب مختلف + ثيم + تيبوغرافي + حركة
+   layout: centered | editorial | split | framed | poster | ribbon
    ============================================================ */
 window.FH_TEMPLATES = [
+
+  /* 1 — ملكي ذهبي */
   {
-    id: 'royal-luxury',
-    pairing: 'luxury',
-    nameAr: 'ملكي فاخر',
-    nameEn: 'Royal luxury',
-    type: 'wedding',
-    theme: {
-      bg: '#0f1420', bg2: '#141b2b', ink: '#f2ece0', muted: '#a8a294', accent: '#d3b478',
-      line: 'rgba(211,180,120,.30)', card: 'rgba(255,255,255,.03)', radius: '0px',
-      display: "'Amiri', serif", body: "'Cairo', sans-serif", anim: 'fade'
-    },
+    id: 'royal-luxury', nameAr: 'ملكي فاخر', nameEn: 'Royal Gold', pairing: 'luxury', layout: 'framed', type: 'wedding',
+    theme: { bg: '#0f1420', bg2: '#141b2b', ink: '#f2ece0', muted: '#a8a294', accent: '#d3b478', line: 'rgba(211,180,120,.30)', card: 'rgba(255,255,255,.03)', radius: '0px', anim: 'fade' },
     css: `
       .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 55% at 50% -8%, rgba(211,180,120,.22), transparent 62%)}
       .inv-page .names{color:#f6efe1}
-      .inv-page .kicker{color:var(--accent);letter-spacing:.5em}
-      .inv-page .frame{border:1px solid var(--accent);padding:10px;background:rgba(255,255,255,.02)}
+      .inv-page .kicker{letter-spacing:.5em}
+      .inv-page .frame{border:1px solid var(--accent);padding:10px}
       .inv-page .frame::after{inset:4px;border-color:rgba(211,180,120,.35)}
       .inv-page .countdown .cd{background:rgba(255,255,255,.03);border-color:rgba(211,180,120,.35)}
       .inv-page .countdown .cd b{color:#f6efe1}
       .inv-page .btn{border-color:var(--accent);color:var(--accent)}
       .inv-page .btn:hover{background:var(--accent);color:#0f1420}
+      .inv-page .rule::before,.inv-page .rule::after{opacity:.6}
     `,
-    demo: { event_type: 'wedding', name1: 'محمود سيد', name2: 'دعاء حسن', starts_at: '2027-07-22T20:00:00+03:00', venue: 'قاعة جراند نايل', address: 'الزمالك، القاهرة', message: 'تشرفنا بحضوركم.' }
+    demo: { name1: 'محمود سيد', name2: 'دعاء حسن', starts_at: '2027-07-22T20:00:00+03:00', venue: 'قاعة جراند نايل', address: 'الزمالك، القاهرة', message: 'تشرفنا بحضوركم.' }
   },
+
+  /* 2 — أسود فاخر */
   {
-    id: 'classic-romantic',
-    pairing: 'elegant',
-    nameAr: 'كلاسيك رومانسي',
-    nameEn: 'Classic romantic',
-    type: 'wedding',
-    theme: {
-      bg: '#fbf3ef', bg2: '#f5e6e0', ink: '#3d2a2a', muted: '#9b7f7a', accent: '#b5766a',
-      line: 'rgba(61,42,42,.14)', card: '#fffaf8', radius: '12px',
-      display: "'Amiri', serif", body: "'Cairo', sans-serif", anim: 'rise'
-    },
+    id: 'luxury-black', nameAr: 'أسود فاخر', nameEn: 'Luxury Black', pairing: 'luxury', layout: 'poster', type: 'wedding',
+    theme: { bg: '#0a0a0a', bg2: '#141414', ink: '#f5f2ec', muted: '#9b958c', accent: '#c9a227', line: 'rgba(201,162,39,.28)', card: 'rgba(255,255,255,.03)', radius: '0px', anim: 'zoom' },
     css: `
-      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:
-        radial-gradient(240px 240px at 8% 4%, rgba(190,150,140,.28), transparent 70%),
-        radial-gradient(260px 260px at 96% 12%, rgba(160,175,150,.24), transparent 72%),
-        radial-gradient(240px 240px at 12% 92%, rgba(200,160,150,.20), transparent 70%)}
-      .inv-page .names{color:#5c3b38}
-      .inv-page .rule span{border-radius:50%;transform:none;width:6px;height:6px;background:var(--accent);border:0}
-      .inv-page .frame{border:0;padding:8px;background:#fff;box-shadow:0 10px 30px rgba(120,80,70,.12);border-radius:16px}
-      .inv-page .frame::after{display:none}
-      .inv-page .frame img{border-radius:10px}
-      .inv-page .countdown .cd{border-radius:12px;background:#fff;border-color:#f0dcd6}
-      .inv-page .btn{border-radius:999px}
+      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(80% 45% at 50% 0%, rgba(201,162,39,.20), transparent 65%)}
+      .inv-page .names{color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+      .inv-page .kicker{letter-spacing:.6em;color:var(--accent)}
+      .inv-page .frame{border:1px solid rgba(201,162,39,.5);padding:12px}
+      .inv-page .countdown .cd{background:rgba(255,255,255,.03);border-color:rgba(201,162,39,.3)}
+      .inv-page .btn{border-color:var(--accent);color:var(--accent)}
+      .inv-page .btn:hover{background:var(--accent);color:#0a0a0a}
+      .inv-page .closing-line{letter-spacing:.06em}
     `,
-    demo: { event_type: 'wedding', name1: 'يوسف المنشاوي', name2: 'سلمى الشريف', starts_at: '2027-05-10T19:00:00+03:00', venue: 'قاعة النيل بلازا', address: 'كورنيش النيل، الجيزة', message: 'وجودكم هو أحلى هدية.' }
+    demo: { name1: 'طارق منير', name2: 'ليلى سمير', starts_at: '2027-09-12T20:30:00+03:00', venue: 'ذا هال', address: 'التجمع الخامس، القاهرة', message: 'ليلة واحدة، وذكري للعمر.' }
   },
+
+  /* 3 — مينيمال حديث */
   {
-    id: 'minimal-modern',
-    pairing: 'minimal',
-    nameAr: 'مينيمال حديث',
-    nameEn: 'Minimal modern',
-    type: 'wedding',
-    theme: {
-      bg: '#ffffff', bg2: '#f4f4f2', ink: '#111110', muted: '#8d8d88', accent: '#111110',
-      line: 'rgba(17,17,16,.14)', card: '#ffffff', radius: '0px',
-      display: "'Cairo', sans-serif", body: "'Cairo', sans-serif", anim: 'fade'
-    },
+    id: 'minimal-modern', nameAr: 'مينيمال حديث', nameEn: 'Modern Minimal', pairing: 'minimal', layout: 'editorial', type: 'wedding',
+    theme: { bg: '#ffffff', bg2: '#f4f4f2', ink: '#111110', muted: '#8d8d88', accent: '#111110', line: 'rgba(17,17,16,.14)', card: '#ffffff', radius: '0px', anim: 'fade' },
     css: `
-      .inv-page .names{font-weight:700;letter-spacing:-.02em;font-size:clamp(34px,9vw,58px)}
-      .inv-page .names em{font-size:.5em;letter-spacing:.3em;color:var(--muted)}
       .inv-page .kicker{letter-spacing:.5em;color:var(--muted);font-size:10px}
       .inv-page .rule{display:none}
+      .inv-page .names em{font-size:.5em;letter-spacing:.3em;color:var(--muted)}
       .inv-page .countdown .cd{border:0;border-top:1px solid var(--ink);background:transparent;padding:16px 4px 4px}
       .inv-page .btn{border-color:var(--ink);color:var(--ink);background:transparent}
       .inv-page .btn:hover{background:var(--ink);color:#fff}
       .inv-page .frame{border:0;padding:0}
       .inv-page .frame::after{display:none}
     `,
-    demo: { event_type: 'wedding', name1: 'عمر خالد', name2: 'ريم فؤاد', starts_at: '2027-03-19T18:30:00+02:00', venue: 'The Space — المعادي', address: '١٢ شارع ٢١٦، دجلة، المعادي', message: 'بسيطة، هادية، وبينا.' }
+    demo: { name1: 'عمر خالد', name2: 'ريم فؤاد', starts_at: '2027-03-19T18:30:00+02:00', venue: 'The Space — المعادي', address: '١٢ شارع ٢١٦، دجلة، المعادي', message: 'بسيطة، هادية، وبينا.' }
   },
+
+  /* 4 — وردي رومانسي */
   {
-    id: 'floral',
-    pairing: 'elegant',
-    nameAr: 'زهور',
-    nameEn: 'Floral',
-    type: 'wedding',
-    theme: {
-      bg: '#fdf4f1', bg2: '#f8e6e1', ink: '#3d2a2a', muted: '#9b7f7a', accent: '#b5766a',
-      line: 'rgba(61,42,42,.14)', card: '#fffaf8', radius: '14px',
-      display: "'Amiri', serif", body: "'Cairo', sans-serif", anim: 'rise'
-    },
+    id: 'romantic-pink', nameAr: 'وردي رومانسي', nameEn: 'Romantic Pink', pairing: 'elegant', layout: 'centered', type: 'wedding',
+    theme: { bg: '#fdf2f3', bg2: '#f8e2e4', ink: '#432a2d', muted: '#a2838a', accent: '#c07a86', line: 'rgba(67,42,45,.14)', card: '#fffafb', radius: '16px', anim: 'rise' },
     css: `
       .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:
-        radial-gradient(220px 220px at 6% 2%, rgba(186,146,136,.30), transparent 70%),
-        radial-gradient(260px 260px at 98% 10%, rgba(150,168,140,.26), transparent 72%),
-        radial-gradient(240px 240px at 14% 94%, rgba(198,158,148,.22), transparent 70%),
-        radial-gradient(200px 200px at 94% 96%, rgba(186,146,136,.24), transparent 70%)}
-      .inv-page .frame{border:0;padding:8px;background:#fff;box-shadow:0 10px 30px rgba(120,80,70,.12);border-radius:16px}
+        radial-gradient(240px 240px at 10% 4%, rgba(214,150,162,.30), transparent 70%),
+        radial-gradient(280px 280px at 92% 16%, rgba(226,186,192,.34), transparent 72%),
+        radial-gradient(240px 240px at 6% 92%, rgba(226,186,192,.26), transparent 70%)}
+      .inv-page .frame{border:0;padding:8px;background:#fff;box-shadow:0 12px 30px rgba(150,90,100,.14);border-radius:18px}
       .inv-page .frame::after{display:none}
-      .inv-page .frame img{border-radius:10px}
-      .inv-page .countdown .cd{border-radius:12px;background:#fff;border-color:#f0dcd6}
+      .inv-page .frame img{border-radius:12px}
+      .inv-page .countdown .cd{border-radius:14px;background:#fff;border-color:#f2dadd}
       .inv-page .btn{border-radius:999px}
-      .inv-page .gal-grid figure{border-radius:10px}
+      .inv-page .rule span{background:var(--accent);border:0;border-radius:50%}
     `,
-    demo: { event_type: 'wedding', name1: 'أحمد فتحي', name2: 'منة الله سامي', starts_at: '2027-04-02T20:00:00+02:00', venue: 'قاعة الفيروز', address: 'سموحة، الإسكندرية', message: 'الفرح عائلي، والأطفال مرحّب بيهم.' }
+    demo: { name1: 'أحمد فتحي', name2: 'منة الله سامي', starts_at: '2027-04-02T20:00:00+02:00', venue: 'قاعة الفيروز', address: 'سموحة، الإسكندرية', message: 'الفرح عائلي، والأطفال مرحّب بيهم.' }
   },
+
+  /* 5 — حديقة زهور */
   {
-    id: 'gold-elegance',
-    pairing: 'luxury',
-    nameAr: 'ذهبي أنيق',
-    nameEn: 'Gold elegance',
-    type: 'wedding',
-    theme: {
-      bg: '#faf6ee', bg2: '#f3ead9', ink: '#2b241b', muted: '#8a7c66', accent: '#a4813f',
-      line: 'rgba(43,36,27,.16)', card: '#fffdf8', radius: '0px',
-      display: "'Amiri', serif", body: "'Cairo', sans-serif", anim: 'fade'
-    },
+    id: 'floral-garden', nameAr: 'حديقة زهور', nameEn: 'Floral Garden', pairing: 'elegant', layout: 'framed', type: 'wedding',
+    theme: { bg: '#f6f4ec', bg2: '#e9ece0', ink: '#2f3a2c', muted: '#8a9481', accent: '#7d9271', line: 'rgba(47,58,44,.16)', card: '#fffdf7', radius: '12px', anim: 'rise' },
+    css: `
+      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:
+        radial-gradient(260px 260px at 0% 0%, rgba(125,146,113,.24), transparent 70%),
+        radial-gradient(300px 300px at 100% 8%, rgba(198,178,140,.26), transparent 72%),
+        radial-gradient(220px 220px at 8% 100%, rgba(198,178,140,.20), transparent 70%)}
+      .inv-page .frame{border:1px solid rgba(125,146,113,.45);padding:9px;background:#fffdf7}
+      .inv-page .frame::after{border-color:rgba(198,178,140,.5)}
+      .inv-page .countdown .cd{background:#fffdf7;border-color:#dde3d3;border-radius:10px}
+      .inv-page .btn{border-radius:8px}
+      .inv-page .gal-grid figure{border-radius:8px}
+    `,
+    demo: { name1: 'حسن رمزي', name2: 'نور الهدى', starts_at: '2027-05-28T19:00:00+03:00', venue: 'حديقة الأورمان', address: 'الجيزة', message: 'فرح في الهوا الطلق.' }
+  },
+
+  /* 6 — عاجي أنيق */
+  {
+    id: 'ivory-elegance', nameAr: 'عاجي أنيق', nameEn: 'Ivory Elegance', pairing: 'luxury', layout: 'split', type: 'wedding',
+    theme: { bg: '#faf6ee', bg2: '#f1e8d8', ink: '#2b241b', muted: '#8a7c66', accent: '#a4813f', line: 'rgba(43,36,27,.16)', card: '#fffdf8', radius: '0px', anim: 'fade' },
     css: `
       .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(90% 50% at 50% -5%, rgba(201,168,106,.22), transparent 65%)}
-      .inv-page .kicker{letter-spacing:.42em}
-      .inv-page .countdown .cd{background:#fffdf8}
       .inv-page .frame{border:1px solid var(--accent)}
       .inv-page .frame::after{outline:1px solid var(--line);outline-offset:4px;border:0}
+      .inv-page .countdown .cd{background:#fffdf8}
+      .inv-page .kicker{letter-spacing:.42em}
     `,
-    demo: { event_type: 'wedding', name1: 'خالد عادل', name2: 'نورهان مصطفى', starts_at: '2027-06-18T19:30:00+03:00', venue: 'قاعة الريتز', address: 'التجمع الخامس، القاهرة', message: 'بداية الحكاية… بحضوركم.' }
+    demo: { name1: 'يوسف المنشاوي', name2: 'سلمى الشريف', starts_at: '2027-05-10T19:00:00+03:00', venue: 'قاعة النيل بلازا', address: 'كورنيش النيل، الجيزة', message: 'وجودكم هو أحلى هدية.' }
   },
+
+  /* 7 — زمردي فاخر */
   {
-    id: 'contemporary-arabic',
-    pairing: 'modern',
-    nameAr: 'عربي معاصر',
-    nameEn: 'Contemporary Arabic',
-    type: 'wedding',
-    theme: {
-      bg: '#101a19', bg2: '#16262a', ink: '#eef1ea', muted: '#9fb0a8', accent: '#c8b48a',
-      line: 'rgba(200,180,138,.26)', card: 'rgba(255,255,255,.03)', radius: '4px',
-      display: "'Amiri', serif", body: "'Cairo', sans-serif", anim: 'zoom'
-    },
+    id: 'emerald-luxury', nameAr: 'زمردي فاخر', nameEn: 'Emerald Luxury', pairing: 'luxury', layout: 'framed', type: 'wedding',
+    theme: { bg: '#0c1f19', bg2: '#0f2a22', ink: '#eef3ec', muted: '#9bb0a4', accent: '#c8a86a', line: 'rgba(200,168,106,.26)', card: 'rgba(255,255,255,.03)', radius: '0px', anim: 'zoom' },
+    css: `
+      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 60% at 50% -10%, rgba(111,143,120,.30), transparent 62%)}
+      .inv-page .names{color:#f4efe2}
+      .inv-page .frame{border:1px solid rgba(200,168,106,.55);padding:11px}
+      .inv-page .countdown .cd{background:rgba(255,255,255,.03);border-color:rgba(200,168,106,.3)}
+      .inv-page .btn{border-color:var(--accent);color:var(--accent)}
+      .inv-page .btn:hover{background:var(--accent);color:#0c1f19}
+    `,
+    demo: { name1: 'كريم شوقي', name2: 'ياسمين عادل', starts_at: '2027-09-04T19:00:00+03:00', venue: 'ذا جاردن', address: 'الشيخ زايد، الجيزة', message: 'نورتوا.' }
+  },
+
+  /* 8 — كلاسيك عربي */
+  {
+    id: 'classic-arabic', nameAr: 'كلاسيك عربي', nameEn: 'Classic Arabic', pairing: 'elegant', layout: 'centered', type: 'wedding',
+    theme: { bg: '#f7f1e6', bg2: '#efe4d1', ink: '#3a2f24', muted: '#8f7f6a', accent: '#9c6b3f', line: 'rgba(58,47,36,.18)', card: '#fffaf1', radius: '0px', anim: 'fade' },
+    css: `
+      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(100% 45% at 50% 0%, rgba(156,107,63,.16), transparent 70%)}
+      .inv-page .kicker{letter-spacing:.5em;color:var(--accent)}
+      .inv-page .rule span{width:9px;height:9px;transform:rotate(45deg);background:transparent}
+      .inv-page .frame{border:1px solid var(--accent);padding:10px}
+      .inv-page .frame::after{inset:4px;border-color:rgba(156,107,63,.35)}
+      .inv-page .countdown .cd{background:#fffaf1;border-color:#e3d6c2}
+      .inv-page .ayah{background:rgba(255,250,241,.7)}
+    `,
+    demo: { name1: 'عبد الرحمن سيد', name2: 'آية مصطفى', starts_at: '2027-02-26T19:30:00+02:00', venue: 'قاعة الأندلس', address: 'الدقي، الجيزة', message: 'بسم الله نبدأ.' }
+  },
+
+  /* 9 — تايبوغرافي حديث */
+  {
+    id: 'modern-typography', nameAr: 'تايبوغرافي حديث', nameEn: 'Modern Typography', pairing: 'modern', layout: 'editorial', type: 'wedding',
+    theme: { bg: '#f3f1ec', bg2: '#e9e6df', ink: '#16150f', muted: '#7d7a70', accent: '#b4552d', line: 'rgba(22,21,15,.16)', card: '#faf8f4', radius: '0px', anim: 'slide' },
+    css: `
+      .inv-page .names{font-weight:700}
+      .inv-page .kicker{letter-spacing:.5em;color:var(--accent)}
+      .inv-page .rule{display:none}
+      .inv-page .countdown .cd{border:0;border-top:2px solid var(--ink);background:transparent;padding:14px 4px 4px}
+      .inv-page .btn{border-color:var(--ink);color:var(--ink);background:transparent}
+      .inv-page .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+      .inv-page .details h2,.inv-page .gallery h2,.inv-page .message h2,.inv-page .calendar h2{color:var(--accent)}
+    `,
+    demo: { name1: 'زياد فهمي', name2: 'ملك حسام', starts_at: '2027-08-07T20:00:00+03:00', venue: 'استوديو ٤٩', address: 'المعادي، القاهرة', message: 'تفاصيل صغيرة، فرق كبير.' }
+  },
+
+  /* 10 — سينمائي */
+  {
+    id: 'cinematic-wedding', nameAr: 'سينمائي', nameEn: 'Cinematic Wedding', pairing: 'luxury', layout: 'poster', type: 'wedding',
+    theme: { bg: '#0b0d10', bg2: '#12161b', ink: '#f3efe8', muted: '#9a968f', accent: '#d9a441', line: 'rgba(217,164,65,.26)', card: 'rgba(255,255,255,.03)', radius: '0px', anim: 'curtain' },
     css: `
       .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:
-        radial-gradient(80% 50% at 100% 0%, rgba(88,132,120,.30), transparent 65%),
-        radial-gradient(70% 50% at 0% 100%, rgba(200,180,138,.14), transparent 70%)}
-      .inv-page .kicker{letter-spacing:.28em}
-      .inv-page .names{letter-spacing:0}
-      .inv-page .rule span{width:22px;height:1px;transform:none;border:0;background:currentColor;opacity:.7}
-      .inv-page .countdown .cd{background:rgba(255,255,255,.04);border-color:rgba(200,180,138,.3)}
+        radial-gradient(70% 50% at 50% 0%, rgba(217,164,65,.18), transparent 62%),
+        linear-gradient(to bottom, rgba(0,0,0,.55), transparent 30%, transparent 70%, rgba(0,0,0,.65))}
+      .inv-page .names{color:#fff;letter-spacing:.01em}
+      .inv-page .kicker{letter-spacing:.62em;color:var(--accent)}
+      .inv-page .frame{border:0;padding:0}
+      .inv-page .frame::after{display:none}
+      .inv-page .countdown .cd{background:rgba(0,0,0,.35);border-color:rgba(217,164,65,.3)}
       .inv-page .btn{border-color:var(--accent);color:var(--accent)}
-      .inv-page .btn:hover{background:var(--accent);color:#101a19}
-      .inv-page .gal-grid{gap:4px}
+      .inv-page .btn:hover{background:var(--accent);color:#0b0d10}
     `,
-    demo: { event_type: 'wedding', name1: 'كريم شوقي', name2: 'ياسمين عادل', starts_at: '2027-09-04T19:00:00+03:00', venue: 'ذا جاردن', address: 'الشيخ زايد، الجيزة', message: 'نورتوا.' }
+    demo: { name1: 'أمير ناصر', name2: 'جميلة رشدي', starts_at: '2027-10-01T19:30:00+02:00', venue: 'قصر السينما', address: 'وسط البلد، القاهرة', message: 'الليلة اللي كلنا مستنيينها.' }
+  },
+
+  /* 11 — رومانسي عتيق */
+  {
+    id: 'vintage-romance', nameAr: 'رومانسي عتيق', nameEn: 'Vintage Romance', pairing: 'elegant', layout: 'split', type: 'wedding',
+    theme: { bg: '#f6efe3', bg2: '#e9dcc6', ink: '#3b2f22', muted: '#8c7a63', accent: '#9d5b45', line: 'rgba(59,47,34,.18)', card: '#fdf8ef', radius: '2px', anim: 'fade' },
+    css: `
+      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:
+        radial-gradient(60% 40% at 10% 0%, rgba(157,91,69,.14), transparent 70%),
+        radial-gradient(50% 40% at 100% 100%, rgba(140,122,99,.18), transparent 70%)}
+      .inv-page .frame{border:1px solid rgba(157,91,69,.4);padding:9px;background:#fdf8ef}
+      .inv-page .frame::after{border-color:rgba(140,122,99,.4)}
+      .inv-page .frame img{filter:sepia(.18) contrast(1.02)}
+      .inv-page .countdown .cd{background:#fdf8ef;border-color:#e2d3bb}
+      .inv-page .rule span{background:var(--accent);border:0}
+    `,
+    demo: { name1: 'إسماعيل رأفت', name2: 'سلمى نبيل', starts_at: '2027-01-15T19:00:00+02:00', venue: 'فيلا الجازرين', address: 'الزمالك، القاهرة', message: 'حكايتنا بدأت هنا.' }
+  },
+
+  /* 12 — أبيض بريميوم */
+  {
+    id: 'premium-white', nameAr: 'أبيض بريميوم', nameEn: 'Premium White', pairing: 'minimal', layout: 'editorial', type: 'wedding',
+    theme: { bg: '#fcfcfa', bg2: '#f2f2ee', ink: '#1a1a17', muted: '#8e8e86', accent: '#6f6f63', line: 'rgba(26,26,23,.12)', card: '#ffffff', radius: '0px', anim: 'fade' },
+    css: `
+      .inv-page .kicker{letter-spacing:.46em;color:var(--muted)}
+      .inv-page .rule{display:none}
+      .inv-page .names{font-weight:700}
+      .inv-page .countdown .cd{border:0;border-top:1px solid var(--line);background:transparent}
+      .inv-page .frame{border:0;padding:0}
+      .inv-page .frame::after{display:none}
+      .inv-page .btn{border-color:var(--ink);color:var(--ink);background:transparent}
+      .inv-page .btn:hover{background:var(--ink);color:#fff}
+      .inv-page .gal-grid figure{border-radius:0}
+    `,
+    demo: { name1: 'هشام عادل', name2: 'رنا مجدي', starts_at: '2027-11-05T18:00:00+02:00', venue: 'ذا وايت هول', address: 'الشيخ زايد، الجيزة', message: 'كل حاجة بسيطة، وكل حاجة صح.' }
+  },
+
+  /* 13 — عنابي ملكي */
+  {
+    id: 'royal-burgundy', nameAr: 'عنابي ملكي', nameEn: 'Royal Burgundy', pairing: 'luxury', layout: 'framed', type: 'wedding',
+    theme: { bg: '#2a0f16', bg2: '#3a1620', ink: '#f6ecec', muted: '#bda2a6', accent: '#d8b06a', line: 'rgba(216,176,106,.28)', card: 'rgba(255,255,255,.03)', radius: '0px', anim: 'rise' },
+    css: `
+      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(110% 55% at 50% -10%, rgba(216,176,106,.20), transparent 62%)}
+      .inv-page .names{color:#fff5f2}
+      .inv-page .frame{border:1px solid rgba(216,176,106,.6);padding:11px}
+      .inv-page .countdown .cd{background:rgba(255,255,255,.03);border-color:rgba(216,176,106,.32)}
+      .inv-page .btn{border-color:var(--accent);color:var(--accent)}
+      .inv-page .btn:hover{background:var(--accent);color:#2a0f16}
+      .inv-page .kicker{letter-spacing:.55em}
+    `,
+    demo: { name1: 'شريف لطفي', name2: 'مروة سامي', starts_at: '2027-12-03T20:00:00+02:00', venue: 'قاعة القلعة', address: 'صلاح سالم، القاهرة', message: 'ليلة ملكية.' }
+  },
+
+  /* 14 — روز جولد */
+  {
+    id: 'rose-gold', nameAr: 'روز جولد', nameEn: 'Rose Gold', pairing: 'modern', layout: 'centered', type: 'wedding',
+    theme: { bg: '#fbf3f1', bg2: '#f5e3df', ink: '#3d2c2b', muted: '#9d8280', accent: '#b98579', line: 'rgba(61,44,43,.14)', card: '#fffafa', radius: '10px', anim: 'zoom' },
+    css: `
+      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:
+        radial-gradient(70% 45% at 50% 0%, rgba(185,133,121,.24), transparent 68%),
+        radial-gradient(60% 40% at 100% 100%, rgba(214,178,150,.22), transparent 70%)}
+      .inv-page .names{font-weight:700}
+      .inv-page .frame{border:1px solid rgba(185,133,121,.45);padding:9px;background:#fffafa}
+      .inv-page .frame::after{border-color:rgba(214,178,150,.5)}
+      .inv-page .countdown .cd{background:#fffafa;border-color:#f0dad4;border-radius:10px}
+      .inv-page .btn{border-radius:6px}
+      .inv-page .rule span{background:var(--accent);border:0}
+    `,
+    demo: { name1: 'مصطفى رامي', name2: 'دينا خليل', starts_at: '2027-06-25T19:30:00+03:00', venue: 'لا فيلا', address: 'الزمالك، القاهرة', message: 'روز جولد، زي ما اتفقنا.' }
+  },
+
+  /* 15 — بيج فاخر */
+  {
+    id: 'luxury-beige', nameAr: 'بيج فاخر', nameEn: 'Luxury Beige', pairing: 'minimal', layout: 'split', type: 'wedding',
+    theme: { bg: '#f4efe6', bg2: '#e8e0d2', ink: '#2f2a22', muted: '#8d8474', accent: '#8f7a5c', line: 'rgba(47,42,34,.16)', card: '#fbf7f0', radius: '0px', anim: 'slide' },
+    css: `
+      .inv-page::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(80% 45% at 50% 0%, rgba(143,122,92,.18), transparent 68%)}
+      .inv-page .kicker{letter-spacing:.44em}
+      .inv-page .rule{display:none}
+      .inv-page .countdown .cd{background:#fbf7f0;border-color:#e0d6c5}
+      .inv-page .frame{border:0;padding:0}
+      .inv-page .frame::after{display:none}
+      .inv-page .btn{border-color:var(--accent);color:var(--accent);background:transparent}
+      .inv-page .btn:hover{background:var(--accent);color:#f4efe6}
+    `,
+    demo: { name1: 'علي حمدي', name2: 'فرح إبراهيم', starts_at: '2027-04-23T19:00:00+02:00', venue: 'قاعة البستان', address: 'مدينة نصر، القاهرة', message: 'هدوء، دفء، وحضوركم.' }
   }
 ];
 
-/* ترتيب الأقسام الافتراضي لكل قالب — ده اللي بيتحول لـ sections في السجل */
 window.FH_DEFAULT_SECTIONS = ['hero', 'countdown', 'cover', 'details', 'gallery', 'message', 'calendar', 'closing'];

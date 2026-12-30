@@ -10,6 +10,7 @@
   var template = null;
   var timer = null;
   var opened = false;
+  var sectionsWired = false;
 
   var TYPE_TEXT = {
     wedding:     { ar: 'دعوة زفاف',  en: 'Wedding invitation', tagAr: 'يتشرفان بدعوتكم لحضور حفل زفافهما', tagEn: 'request the pleasure of your company at their wedding celebration' },
@@ -29,9 +30,20 @@
     return params.get('slug') || '';
   }
 
+  var LEGACY = {
+    'classic-romantic': 'ivory-elegance',
+    'floral': 'floral-garden',
+    'gold-elegance': 'luxury-beige',
+    'contemporary-arabic': 'modern-typography'
+  };
+
   function findTemplate(id) {
     var list = window.FH_TEMPLATES || [];
-    return list.filter(function (t) { return t.id === id; })[0] || list[0];
+    var found = list.filter(function (t) { return t.id === id; })[0];
+    if (found) return found;
+    var alias = LEGACY[id];
+    if (alias) found = list.filter(function (t) { return t.id === alias; })[0];
+    return found || list[0];
   }
 
   /* ---------- الثيم ---------- */
@@ -57,6 +69,7 @@
     var theme = Object.assign({}, template.theme || {}, inv.theme || {});
     $('templateCss').textContent = template.css || '';
     document.body.setAttribute('data-template', template.id);
+    document.body.setAttribute('data-layout', template.layout || 'centered');
 
     var vars = [
       '--bg:' + theme.bg, '--bg-2:' + theme.bg2, '--ink:' + theme.ink, '--muted:' + theme.muted,
@@ -256,7 +269,7 @@
     var ics = document.createElement('button');
     ics.type = 'button';
     ics.className = 'btn solid';
-    ics.innerHTML = '<span aria-hidden="true">▤</span> ' + i18n.t('invite.calendar.ics');
+    ics.innerHTML = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:6px"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>' + i18n.t('invite.calendar.ics');
     ics.onclick = function () { FH_CAL.downloadIcs(inv, i18n.lang()); };
     acts.appendChild(ics);
 
@@ -330,17 +343,30 @@
 
   /* ---------- حركة الظهور ---------- */
   function observeSections() {
-    var nodes = document.querySelectorAll('[data-section]');
-    if (!('IntersectionObserver' in window)) {
-      nodes.forEach(function (n) { n.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    var nodes = [].slice.call(document.querySelectorAll('[data-section]'));
+    if (sectionsWired) { checkSections(); return; }
+    sectionsWired = true;
+
+    function checkSections() {
+      var vh = window.innerHeight || 800;
+      nodes = [].slice.call(document.querySelectorAll('[data-section]'));
+      nodes.forEach(function (n) {
+        if (n.classList.contains('in')) return;
+        var r = n.getBoundingClientRect();
+        if (r.top < vh * 0.9 && r.bottom > -60) n.classList.add('in');
       });
-    }, { threshold: 0.12 });
-    nodes.forEach(function (n) { io.observe(n); });
+    }
+    var queued = false;
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; checkSections(); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    checkSections();
+    [60, 300, 900, 1600].forEach(function (t) { setTimeout(checkSections, t); });
+    window.fhCheckSections = checkSections;
   }
 
   /* ---------- الفتح ---------- */
@@ -352,6 +378,7 @@
     document.body.classList.remove('locked');
     $('inv').hidden = false;
     requestAnimationFrame(function () { $('inv').classList.add('ready'); });
+    setTimeout(function () { if (window.fhCheckSections) window.fhCheckSections(); }, 80);
     setTimeout(function () { $('openScreen').style.display = 'none'; }, reduce ? 0 : 800);
     if (!$('musicBtn').hidden) startMusic();
   }
@@ -394,6 +421,9 @@
 
     startCountdown(inv.starts_at);
     observeSections();
+    if (document.body.classList.contains('thumb-mode')) {
+      [].forEach.call(document.querySelectorAll('[data-section]'), function (n) { n.classList.add('in'); });
+    }
     document.documentElement.lang = i18n.lang();
     document.documentElement.dir = isEn ? 'ltr' : 'rtl';
   }
@@ -430,6 +460,7 @@
   /* ---------- تشغيل ---------- */
   function boot() {
     i18n.init();
+    if (params.get('thumb') === '1') document.body.classList.add('thumb-mode');
     addLangToggle();
 
     if (isPreview && !params.get('template') && !params.get('id')) {

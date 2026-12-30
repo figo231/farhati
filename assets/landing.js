@@ -17,7 +17,7 @@
       return '' +
         '<article class="tpl-card" data-tpl="' + tpl.id + '">' +
           '<div class="tpl-thumb">' +
-            '<iframe src="invite.html?preview=1&template=' + tpl.id + '" loading="lazy" tabindex="-1" title="' + name + '"></iframe>' +
+            '<iframe src="invite.html?preview=1&thumb=1&template=' + tpl.id + '" loading="lazy" tabindex="-1" title="' + name + '"></iframe>' +
             '<div class="veil"></div>' +
           '</div>' +
           '<div class="meta">' +
