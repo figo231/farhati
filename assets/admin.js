@@ -120,7 +120,7 @@
         '<tr>' +
           '<td><div class="names">' + (v.name1 || '—') + (v.name2 ? ' و' + v.name2 : '') + '</div>' +
             '<div class="slug">/i/' + v.slug + '</div></td>' +
-          '<td>' + (v.client_name || '—') + '</td>' +
+          '<td>' + (v.client_name || (state.clients.filter(function (c) { return c.id === v.client_id; })[0] || {}).name || '—') + '</td>' +
           '<td>' + (templateById(v.template_id).nameAr) + '</td>' +
           '<td>' + FH.fmtDateShort(v.starts_at, v.timezone, i18n.lang()) + '</td>' +
           '<td><span class="pill dot ' + (v.published ? 'live' : 'off') + '">' + (v.published ? t('admin.inv.status.live') : t('admin.inv.status.off')) + '</span></td>' +
@@ -459,6 +459,9 @@
   /* ---------------- أفعال ---------------- */
   function save() {
     var payload = Object.assign({}, state.draft);
+    if (!payload.client_id) payload.client_id = null;
+    if (!payload.template_id) payload.template_id = 'classic-romantic';
+    if (!payload.event_type) payload.event_type = 'wedding';
     delete payload.id; delete payload.created_at; delete payload.updated_at; delete payload.client_name;
     if (state.isNew) {
       if (!payload.slug) payload.slug = FH.slugFromNames(payload.name1, payload.name2);
@@ -581,6 +584,10 @@
     $('modeBadge').innerHTML = api.mode === 'supabase'
       ? 'متصل بـ <b>Supabase</b>'
       : 'وضع الديمو — <b>data/db.json</b>';
+    if (api.mode === 'supabase') {
+      var rb = $('resetBtn');
+      if (rb) rb.remove();          // مفيش ديمو على قاعدة حقيقية
+    }
 
     if (api.mode === 'supabase') {
       api.auth.user().then(function (u) {

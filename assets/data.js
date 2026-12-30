@@ -1,7 +1,7 @@
 /* ============================================================
    طبقة البيانات — واجهة واحدة، تنفيذين
    api.invitations.list() / get() / getBySlug() / create() / update() / setPublished()
-   api.clients.* / api.rsvp.* / api.media.upload() / api.auth.*
+   api.clients.* / api.media.upload() / api.auth.*
 
    FH_CONFIG.mode = 'stub'      → ديمو كامل بدون أي حساب
    FH_CONFIG.mode = 'supabase'  → نفس الاستدعاءات على Supabase (REST، من غير SDK)
@@ -22,7 +22,7 @@ window.api = (function () {
       var raw = localStorage.getItem(LS_KEY);
       if (raw) return JSON.parse(raw);
     } catch (e) {}
-    var seed = clone(window.FH_SEED || { clients: [], invitations: [], media: [], rsvp: [] });
+    var seed = clone(window.FH_SEED || { clients: [], invitations: [], media: [] });
     lsSave(seed);
     return seed;
   }
@@ -122,7 +122,7 @@ window.api = (function () {
         if (isHttp) return httpReq('POST', '/api/invitations', data);
         var db = lsLoad();
         var v = Object.assign({
-          id: uid('inv'), published: false, rsvp_enabled: true, music_enabled: false,
+          id: uid('inv'), published: false, music_enabled: false,
           timezone: 'Africa/Cairo', created_at: nowIso(), updated_at: nowIso()
         }, data);
         v.slug = uniqueSlug(db, v.slug || v.name1);
@@ -158,24 +158,6 @@ window.api = (function () {
       }
     },
 
-    rsvp: {
-      create: function (data) {
-        if (isHttp) return httpReq('POST', '/api/rsvp', data);
-        var db = lsLoad();
-        var inv = db.invitations.filter(function (v) { return v.id === data.invitation_id; })[0];
-        if (!inv || !inv.published || !inv.rsvp_enabled) return Promise.reject(new Error('rsvp closed'));
-        var row = { id: uid('rs'), invitation_id: data.invitation_id, guest_name: data.guest_name, attending: !!data.attending, created_at: nowIso() };
-        db.rsvp.push(row); lsSave(db);
-        return Promise.resolve(row);
-      },
-      list: function (invitationId) {
-        if (isHttp) return httpReq('GET', '/api/rsvp?invitation_id=' + encodeURIComponent(invitationId));
-        var db = lsLoad();
-        return Promise.resolve(db.rsvp.filter(function (r) { return r.invitation_id === invitationId; })
-          .sort(function (a, b) { return (b.created_at || '').localeCompare(a.created_at || ''); }));
-      }
-    },
-
     media: {
       upload: function (dataUrl, kind) {
         if (isHttp) return httpReq('POST', '/api/media', { dataUrl: dataUrl, kind: kind });
@@ -194,13 +176,10 @@ window.api = (function () {
     var client = db.clients.filter(function (c) { return c.id === v.client_id; })[0] || null;
     var photos = db.media.filter(function (m) { return m.invitation_id === v.id; })
       .sort(function (a, b) { return a.position - b.position; }).map(function (m) { return m.url; });
-    var replies = db.rsvp.filter(function (r) { return r.invitation_id === v.id; });
     return Object.assign({}, v, {
       client_name: client ? client.name : '',
       client_active: client ? client.active !== false : true,
-      photos: photos,
-      rsvp_total: replies.length,
-      rsvp_yes: replies.filter(function (r) { return r.attending; }).length
+      photos: photos
     });
   }
 
@@ -219,14 +198,14 @@ window.api = (function () {
 
   function sbBase() { return (cfg.supabaseUrl || '').replace(/\/$/, ''); }
   function sbHeaders(extra) {
-    var h = { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json' };
+    var h = { apikey: (cfg.supabaseKey || cfg.supabaseAnonKey), 'Content-Type': 'application/json' };
     var token = sbState.token || (function () { try { return localStorage.getItem('fh.token'); } catch (e) { return null; } })();
     if (token) h.Authorization = 'Bearer ' + token;
     return Object.assign(h, extra || {});
   }
   function sbFetch(path, opts) {
     opts = opts || {};
-    if (!sbBase() || !cfg.supabaseAnonKey) {
+    if (!sbBase() || !(cfg.supabaseKey || cfg.supabaseAnonKey)) {
       return Promise.reject(new Error('Supabase is not configured: set supabaseUrl and supabaseAnonKey in config.js'));
     }
     return fetch(sbBase() + path, {
@@ -248,17 +227,14 @@ window.api = (function () {
     if (!v) return null;
     var photos = (v.invitation_media || []).filter(function (m) { return m.kind === 'photo'; })
       .sort(function (a, b) { return (a.position || 0) - (b.position || 0); }).map(function (m) { return m.url; });
-    var replies = v.rsvp_responses || [];
     return Object.assign({}, v, {
       client_name: v.clients ? v.clients.name : '',
       client_active: v.clients ? v.clients.active !== false : true,
-      photos: photos,
-      rsvp_total: replies.length,
-      rsvp_yes: replies.filter(function (r) { return r.attending; }).length
+      photos: photos
     });
   }
 
-  var INV_SELECT = '*,clients(name,active),invitation_media(kind,url,position),rsvp_responses(attending)';
+  var INV_SELECT = '*,invitation_media(kind,url,position)';
 
   var supabase = {
     mode: 'supabase',
@@ -356,19 +332,6 @@ window.api = (function () {
       },
       setPublished: function (id, published) {
         return supabase.invitations.update(id, { published: !!published });
-      }
-    },
-
-    rsvp: {
-      create: function (data) {
-        return sbFetch('/rest/v1/rsvp_responses', {
-          method: 'POST',
-          body: { invitation_id: data.invitation_id, guest_name: data.guest_name, attending: !!data.attending },
-          headers: { Prefer: 'return=representation' }
-        }).then(function (rows) { return rows[0]; });
-      },
-      list: function (invitationId) {
-        return sbFetch('/rest/v1/rsvp_responses?invitation_id=eq.' + invitationId + '&select=*&order=created_at.desc');
       }
     },
 

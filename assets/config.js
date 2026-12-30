@@ -4,12 +4,12 @@
 window.FH_CONFIG = {
   /* 'stub' = ديمو كامل من غير أي حساب (البيانات على السيرفر المحلي أو في المتصفح)
      'supabase' = الوضع الحقيقي: نفس الاستدعاءات، بس على Supabase */
-  mode: 'stub',
+  mode: 'supabase',
 
   /* في وضع supabase بس. المفتاح ده publishable/anon — مش سري، والـ RLS هي اللي بتحمي.
      ممنوع تحط service_role هنا. */
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://lxpugbngevmklgysioip.supabase.co',
+  supabaseAnonKey: 'sb_publishable_FxY29ep0b5wA2THfkMjVMQ_RtBMuPa8',
   storageBucket: 'invitation-media',
 
   site: {

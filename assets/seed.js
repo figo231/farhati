@@ -62,5 +62,4 @@ window.FH_SEED = {
     { id: 'md_1', invitation_id: 'inv_yousef', kind: 'photo', url: 'media/photo-1.jpg', position: 0 },
     { id: 'md_2', invitation_id: 'inv_ahmed', kind: 'photo', url: 'media/photo-2.jpg', position: 0 }
   ],
-  rsvp: []
 };
