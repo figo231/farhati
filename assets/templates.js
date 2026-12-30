@@ -262,7 +262,8 @@ window.FH_TEMPLATES = [
   /* 16 — بريميوم: على مستوى المرجع */
   {
     id: 'premium-reference', nameAr: 'بريميوم — مستوى المرجع', nameEn: 'Premium — Reference', pairing: 'luxury', layout: 'premium', type: 'wedding',
-    theme: { bg: '#faf7f2', bg2: '#f4efe6', ink: '#2b241d', muted: '#6b5e50', accent: '#8c6d3f', line: 'rgba(140,109,63,.28)', card: '#fffdf9', radius: '18px', anim: 'fade' },
+    theme: { bg: '#faf7f2', bg2: '#f4efe6', ink: '#2b241d', muted: '#6b5e50', accent: '#8c6d3f', line: 'rgba(140,109,63,.28)', card: '#fffdf9', radius: '18px', anim: 'fade',
+             fx: { effect: 'snow', intensity: 0.6 } },
     /* التنسيق الزخرفي (اختاره كريم): Aref Ruqaa + Cinzel + El Messiri + Tajawal */
     typography: { names: { font: 'aref-ruqaa', latinFont: 'cinzel', weight: 400, size: 34, lineHeight: 1.35, tracking: 0, align: 'center' },
                   headings: { font: 'aref-ruqaa', latinFont: 'cinzel', weight: 400, size: 27, lineHeight: 1.4, tracking: 0, align: 'center' },

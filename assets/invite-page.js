@@ -491,6 +491,16 @@
   });
 
   /* ---------- رسم كامل ---------- */
+
+  /* ---------- التفاصيل المتحركة (تلج/نجوم/لمعة) ---------- */
+  function startAmbient(inv) {
+    if (!window.FH_AMBIENT) return;
+    var fx = (inv && inv.theme && inv.theme.fx) || (template && template.theme && template.theme.fx) || null;
+    var host = document.querySelector('.hero');
+    if (!fx || fx.effect === 'none' || !host) { FH_AMBIENT.stop(); return; }
+    FH_AMBIENT.start(host, { effect: fx.effect, intensity: fx.intensity });
+  }
+
   function render(inv) {
     invitation = inv;
     applyTheme(inv);
@@ -512,6 +522,7 @@
     }
 
     startCountdown(inv.starts_at);
+    startAmbient(inv);
     if (document.body.getAttribute('data-layout') === 'premium') {
       premiumDecor(inv);
       var calSec = document.querySelector('.calendar');

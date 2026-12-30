@@ -645,6 +645,7 @@
 
     var theme = d.theme || {};
     var tplTheme = templateById(d.template_id).theme || {};
+    var fx = (theme.fx || tplTheme.fx || { effect: 'none', intensity: 0.6 });
     var eff = Object.assign({}, tplTheme, theme);
 
     return '<div class="studio">' +
@@ -664,6 +665,17 @@
             }).join('') + '</select></div>' +
         '</div>' +
         '<div style="margin-top:10px"><button class="link-btn" data-act="theme-reset">رجّع ألوان القالب</button></div>' +
+      '</div>' +
+      '<div class="card"><h3>تفاصيل متحركة (تلج / نجوم / لمعة)</h3>' +
+        '<div class="theme-grid">' +
+          '<div class="field"><label>التأثير</label><select data-fx="effect">' +
+            [['snow', 'تلج نازل'], ['sparkle', 'نجوم بتلمع'], ['shimmer', 'لمعة دهب هادية'], ['none', 'مفيش']].map(function (o) {
+              return '<option value="' + o[0] + '" ' + ((fx.effect || 'none') === o[0] ? 'selected' : '') + '>' + o[1] + '</option>';
+            }).join('') + '</select></div>' +
+          '<div class="field"><label>الشدة — ' + Math.round((fx.intensity == null ? 0.6 : fx.intensity) * 100) + '%</label>' +
+            '<input type="range" min="0.15" max="1" step="0.05" value="' + (fx.intensity == null ? 0.6 : fx.intensity) + '" data-fx="intensity"></div>' +
+        '</div>' +
+        '<p class="muted" style="font-size:12px;margin:8px 0 0">بيشتغل على غلاف الدعوة، وبيقف لوحده لو المستخدم طالب تقليل الحركة.</p>' +
       '</div>' +
     '</div>';
   }
@@ -735,6 +747,20 @@
         state.draft.theme.typography = typo;
         pushHistory('typo:' + slot + ':' + prop);
         if (prop === 'font') renderEditor();
+        pushPreview();
+      });
+    });
+
+    document.querySelectorAll('[data-fx]').forEach(function (el) {
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () {
+        var cur = (state.draft.theme && state.draft.theme.fx) || Object.assign({}, (templateById(state.draft.template_id).theme || {}).fx || {});
+        cur = Object.assign({ effect: 'none', intensity: 0.6 }, cur);
+        if (el.dataset.fx === 'effect') cur.effect = el.value;
+        else cur.intensity = Number(el.value);
+        state.draft.theme = state.draft.theme || {};
+        state.draft.theme.fx = cur;
+        pushHistory('theme:fx:' + el.dataset.fx);
+        if (el.dataset.fx === 'effect') renderEditor();
         pushPreview();
       });
     });

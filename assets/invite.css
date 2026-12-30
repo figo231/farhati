@@ -565,3 +565,7 @@ body[data-premium="1"]{padding-bottom:0}
   .pr-topbar-names .pr-nm-full{display:none}
   .pr-topbar-names .pr-nm-short{display:inline}
 }
+
+/* طبقة التفاصيل المتحركة — خلف محتوى الغلاف، مش بتاخد لمس */
+.fx-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;display:block}
+.inv-page[data-layout="premium"] .hero>*:not(.fx-canvas){position:relative;z-index:1}
