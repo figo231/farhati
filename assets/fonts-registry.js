@@ -1,29 +1,63 @@
 /* ============================================================
-   مكتبة الخطوط — سجل واحد بيستخدمه الاستوديو ولوحة التحكم
-   كل عائلة: أوزان متاحة + الاستخدام المقترح + بديل احتياطي
-   الملفات ذاتية الاستضافة في assets/fonts/ (WOFF2) — مفيش أي طلب خارجي
+   مكتبة الخطوط — سجل واحد بيستخدمه الاستوديو ولوحة التحكم والمكتبة
+   20 عائلة عربية + 20 إنجليزية، كلها WOFF2 مستضافة هنا (assets/fonts/ar|en/<slug>/)
+   مفيش أي طلب خارجي وقت التشغيل. الترخيص: SIL Open Font License 1.1
+   ملفات الترخيص: assets/fonts/licenses/<slug>.txt — والفهرس: FONTS.md
    ============================================================ */
 (function () {
   var FONTS = [
     /* ---------- عربي ---------- */
-    { id: 'amiri', file: 'amiri',        family: 'Amiri',                script: 'ar', weights: [400, 700],      use: 'names',    labelAr: 'أميري',              labelEn: 'Amiri',              fallback: 'serif',     pairing: ['cormorant-garamond'] },
-    { id: 'alexandria', file: 'alexandria',   family: 'Alexandria',           script: 'ar', weights: [300, 500, 700], use: 'headings', labelAr: 'الإسكندرية',          labelEn: 'Alexandria',         fallback: 'sans-serif', pairing: ['dm-sans', 'manrope'] },
-    { id: 'plex-arabic', file: 'ibm-plex-sans-arabic',  family: 'IBM Plex Sans Arabic', script: 'ar', weights: [300, 400, 600], use: 'body',     labelAr: 'IBM بلكس عربي',      labelEn: 'IBM Plex Sans Arabic', fallback: 'sans-serif', pairing: ['montserrat'] },
-    { id: 'noto-naskh', file: 'noto-naskh-arabic',   family: 'Noto Naskh Arabic',    script: 'ar', weights: [400, 700],      use: 'names',    labelAr: 'نوتو نسخ',           labelEn: 'Noto Naskh Arabic',  fallback: 'serif',     pairing: ['playfair-display'] },
-
+    { id: 'amiri', slug: 'amiri', family: 'Amiri', script: 'ar', weights: [400, 700], italic: false, use: 'names', labelAr: 'أميري', labelEn: 'Amiri', fallback: 'serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'alexandria', slug: 'alexandria', family: 'Alexandria', script: 'ar', weights: [300, 400, 600, 700], italic: false, use: 'headings', labelAr: 'الإسكندرية', labelEn: 'Alexandria', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'plex-arabic', slug: 'plex-arabic', family: 'IBM Plex Sans Arabic', script: 'ar', weights: [300, 400, 600], italic: false, use: 'body', labelAr: 'IBM بلكس عربي', labelEn: 'IBM Plex Sans Arabic', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'noto-naskh', slug: 'noto-naskh', family: 'Noto Naskh Arabic', script: 'ar', weights: [400, 700], italic: false, use: 'names', labelAr: 'نوتو نسخ', labelEn: 'Noto Naskh Arabic', fallback: 'serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'cairo', slug: 'cairo', family: 'Cairo', script: 'ar', weights: [400, 600, 700], italic: false, use: 'body', labelAr: 'القاهرة', labelEn: 'Cairo', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'tajawal', slug: 'tajawal', family: 'Tajawal', script: 'ar', weights: [400, 500, 700], italic: false, use: 'headings', labelAr: 'تجوّل', labelEn: 'Tajawal', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'almarai', slug: 'almarai', family: 'Almarai', script: 'ar', weights: [300, 400, 700], italic: false, use: 'body', labelAr: 'المراعي', labelEn: 'Almarai', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'el-messiri', slug: 'el-messiri', family: 'El Messiri', script: 'ar', weights: [400, 600], italic: false, use: 'headings', labelAr: 'المسيري', labelEn: 'El Messiri', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'reem-kufi', slug: 'reem-kufi', family: 'Reem Kufi', script: 'ar', weights: [400, 600], italic: false, use: 'sectionHeadings', labelAr: 'ريم كوفي', labelEn: 'Reem Kufi', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'lateef', slug: 'lateef', family: 'Lateef', script: 'ar', weights: [400, 700], italic: false, use: 'body', labelAr: 'لطيف', labelEn: 'Lateef', fallback: 'serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'scheherazade', slug: 'scheherazade', family: 'Scheherazade New', script: 'ar', weights: [400, 700], italic: false, use: 'names', labelAr: 'شهرزاد', labelEn: 'Scheherazade New', fallback: 'serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'aref-ruqaa', slug: 'aref-ruqaa', family: 'Aref Ruqaa', script: 'ar', weights: [400, 700], italic: false, use: 'names', labelAr: 'عارف رقعة', labelEn: 'Aref Ruqaa', fallback: 'serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'lemonada', slug: 'lemonada', family: 'Lemonada', script: 'ar', weights: [400, 600], italic: false, use: 'headings', labelAr: 'ليموندا', labelEn: 'Lemonada', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'rubik', slug: 'rubik', family: 'Rubik', script: 'ar', weights: [400, 600], italic: false, use: 'body', labelAr: 'روبيك', labelEn: 'Rubik', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'noto-kufi', slug: 'noto-kufi', family: 'Noto Kufi Arabic', script: 'ar', weights: [400, 700], italic: false, use: 'headings', labelAr: 'نوتو كوفي', labelEn: 'Noto Kufi Arabic', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'noto-sans-arabic', slug: 'noto-sans-arabic', family: 'Noto Sans Arabic', script: 'ar', weights: [300, 400, 600], italic: false, use: 'body', labelAr: 'نوتو سانس عربي', labelEn: 'Noto Sans Arabic', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'changa', slug: 'changa', family: 'Changa', script: 'ar', weights: [400, 600], italic: false, use: 'headings', labelAr: 'تشانغا', labelEn: 'Changa', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'harmattan', slug: 'harmattan', family: 'Harmattan', script: 'ar', weights: [400, 700], italic: false, use: 'body', labelAr: 'هارمتان', labelEn: 'Harmattan', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'mada', slug: 'mada', family: 'Mada', script: 'ar', weights: [300, 400, 600], italic: false, use: 'body', labelAr: 'مدى', labelEn: 'Mada', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'readex-pro', slug: 'readex-pro', family: 'Readex Pro', script: 'ar', weights: [300, 400, 600], italic: false, use: 'body', labelAr: 'ريدكس برو', labelEn: 'Readex Pro', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
     /* ---------- إنجليزي ---------- */
-    { id: 'cormorant-garamond', file: 'cormorant-garamond', family: 'Cormorant Garamond', script: 'en', weights: [300, 400, 600], use: 'names',    labelAr: 'كورمورانت جاراموند', labelEn: 'Cormorant Garamond', fallback: 'serif',      pairing: ['amiri'] },
-    { id: 'playfair-display', file: 'playfair-display',   family: 'Playfair Display',   script: 'en', weights: [400, 600, 700], use: 'headings', labelAr: 'بلايفير',            labelEn: 'Playfair Display',   fallback: 'serif',      pairing: ['noto-naskh'] },
-    { id: 'montserrat', file: 'montserrat',         family: 'Montserrat',         script: 'en', weights: [300, 400, 600], use: 'buttons',  labelAr: 'مونتسيرات',          labelEn: 'Montserrat',         fallback: 'sans-serif', pairing: ['plex-arabic'] },
-    { id: 'dm-sans', file: 'dm-sans',            family: 'DM Sans',            script: 'en', weights: [400, 500, 700], use: 'body',     labelAr: 'دي إم سانس',         labelEn: 'DM Sans',            fallback: 'sans-serif', pairing: ['alexandria'] }
+    { id: 'cormorant-garamond', slug: 'cormorant-garamond', family: 'Cormorant Garamond', script: 'en', weights: [300, 400, 600], italic: true, use: 'names', labelAr: 'كورمورانت جاراموند', labelEn: 'Cormorant Garamond', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'playfair-display', slug: 'playfair-display', family: 'Playfair Display', script: 'en', weights: [400, 600, 700], italic: true, use: 'headings', labelAr: 'بلايفير', labelEn: 'Playfair Display', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'montserrat', slug: 'montserrat', family: 'Montserrat', script: 'en', weights: [300, 400, 600], italic: false, use: 'buttons', labelAr: 'مونتسيرات', labelEn: 'Montserrat', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'dm-sans', slug: 'dm-sans', family: 'DM Sans', script: 'en', weights: [400, 500, 700], italic: false, use: 'body', labelAr: 'دي إم سانس', labelEn: 'DM Sans', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'lora', slug: 'lora', family: 'Lora', script: 'en', weights: [400, 600], italic: true, use: 'body', labelAr: 'لورا', labelEn: 'Lora', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'eb-garamond', slug: 'eb-garamond', family: 'EB Garamond', script: 'en', weights: [400, 600], italic: true, use: 'body', labelAr: 'إي بي جاراموند', labelEn: 'EB Garamond', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'libre-baskerville', slug: 'libre-baskerville', family: 'Libre Baskerville', script: 'en', weights: [400, 700], italic: true, use: 'body', labelAr: 'ليبر باسكرفيل', labelEn: 'Libre Baskerville', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'raleway', slug: 'raleway', family: 'Raleway', script: 'en', weights: [300, 400, 600], italic: false, use: 'headings', labelAr: 'رالواي', labelEn: 'Raleway', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'inter', slug: 'inter', family: 'Inter', script: 'en', weights: [400, 500, 700], italic: false, use: 'body', labelAr: 'إنتر', labelEn: 'Inter', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'manrope', slug: 'manrope', family: 'Manrope', script: 'en', weights: [400, 600], italic: false, use: 'body', labelAr: 'مانروب', labelEn: 'Manrope', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'work-sans', slug: 'work-sans', family: 'Work Sans', script: 'en', weights: [400, 500], italic: false, use: 'body', labelAr: 'وورك سانس', labelEn: 'Work Sans', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'space-grotesk', slug: 'space-grotesk', family: 'Space Grotesk', script: 'en', weights: [400, 600], italic: false, use: 'headings', labelAr: 'سبيس جروتيسك', labelEn: 'Space Grotesk', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'poppins', slug: 'poppins', family: 'Poppins', script: 'en', weights: [300, 400, 600], italic: false, use: 'headings', labelAr: 'بوبينز', labelEn: 'Poppins', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'jost', slug: 'jost', family: 'Jost', script: 'en', weights: [400, 600], italic: false, use: 'headings', labelAr: 'جوست', labelEn: 'Jost', fallback: 'sans-serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'fraunces', slug: 'fraunces', family: 'Fraunces', script: 'en', weights: [400, 600], italic: false, use: 'names', labelAr: 'فراونسيس', labelEn: 'Fraunces', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'bitter', slug: 'bitter', family: 'Bitter', script: 'en', weights: [400, 600], italic: true, use: 'body', labelAr: 'بيتر', labelEn: 'Bitter', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'crimson-pro', slug: 'crimson-pro', family: 'Crimson Pro', script: 'en', weights: [400, 600], italic: true, use: 'body', labelAr: 'كريمسون برو', labelEn: 'Crimson Pro', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'italiana', slug: 'italiana', family: 'Italiana', script: 'en', weights: [400], italic: false, use: 'names', labelAr: 'إيتاليانا', labelEn: 'Italiana', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'cinzel', slug: 'cinzel', family: 'Cinzel', script: 'en', weights: [400, 600], italic: false, use: 'headings', labelAr: 'سينزل', labelEn: 'Cinzel', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+    { id: 'bodoni-moda', slug: 'bodoni-moda', family: 'Bodoni Moda', script: 'en', weights: [400, 600], italic: false, use: 'names', labelAr: 'بودوني مودا', labelEn: 'Bodoni Moda', fallback: 'serif', licence: 'OFL-1.1', rangeAr: '', rangeLat: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
   ];
 
   /* الأزواج الجاهزة: كل زوج = عربي + إنجليزي بيتكملوا */
   var PAIRINGS = {
-    luxury:  { ar: 'amiri',       en: 'cormorant-garamond', labelAr: 'فاخر كلاسيك',  labelEn: 'Classic luxury' },
-    modern:  { ar: 'alexandria',  en: 'dm-sans',            labelAr: 'حديث',         labelEn: 'Modern' },
-    elegant: { ar: 'noto-naskh',  en: 'playfair-display',   labelAr: 'أنيق تقليدي',  labelEn: 'Traditional elegant' },
-    minimal: { ar: 'plex-arabic', en: 'montserrat',         labelAr: 'مينيمال',      labelEn: 'Minimal' }
+    luxury:    { ar: 'amiri',        en: 'cormorant-garamond', labelAr: 'فاخر كلاسيك',  labelEn: 'Classic luxury' },
+    modern:    { ar: 'alexandria',   en: 'dm-sans',            labelAr: 'حديث',         labelEn: 'Modern' },
+    elegant:   { ar: 'noto-naskh',   en: 'playfair-display',   labelAr: 'أنيق تقليدي',  labelEn: 'Traditional elegant' },
+    minimal:   { ar: 'plex-arabic',  en: 'montserrat',         labelAr: 'مينيمال',      labelEn: 'Minimal' },
+    calligraphy:{ ar: 'aref-ruqaa',  en: 'cinzel',             labelAr: 'خط عربي فخم',  labelEn: 'Arabic calligraphy' },
+    editorial: { ar: 'rubik',        en: 'inter',              labelAr: 'تحريري حديث',  labelEn: 'Editorial' }
   };
 
   var SLOTS = ['names', 'headings', 'sectionHeadings', 'body', 'buttons'];
@@ -32,14 +66,22 @@
     for (var i = 0; i < FONTS.length; i++) if (FONTS[i].id === id) return FONTS[i];
     return null;
   }
-
-  function cssStack(id, weight) {
+  function list(script) {
+    return FONTS.filter(function (f) { return f.script === script; });
+  }
+  function cssStack(id) {
     var f = byId(id);
-    if (!f) return "'Cairo', sans-serif";
+    if (!f) return 'sans-serif';
     return "'" + f.family + "', " + f.fallback;
   }
+  /* أوزان متاحة للاختيار: كل أوزان العائلة العربية والإنجليزية مع بعض (من غير تكرار) */
+  function weightOptions(arId, enId) {
+    var a = byId(arId), b = byId(enId), set = {};
+    (a ? a.weights : [400]).forEach(function (w) { set[w] = true; });
+    if (b) b.weights.forEach(function (w) { set[w] = true; });
+    return Object.keys(set).map(Number).sort(function (x, y) { return x - y; });
+  }
 
-  /* تيبوغرافي دعوة: لكل خانة عائلة + وزن + حجم + ارتفاع سطر + تباعد حروف + محاذاة */
   function defaultTypography(pairingKey) {
     var pair = PAIRINGS[pairingKey] || PAIRINGS.luxury;
     return {
@@ -52,7 +94,7 @@
     };
   }
 
-  /* الأوزان المطلوبة فعليًا لدعوة واحدة — عشان الصفحة تحمّل اللي بتستخدمه بس */
+  /* الأوزان المطلوبة فعليًا لدعوة واحدة — الصفحة تحمّل اللي بتستخدمه بس */
   function usedFamilies(typography) {
     var set = {};
     if (!typography) return [];
@@ -65,48 +107,59 @@
     return Object.keys(set).filter(byId);
   }
 
+  function face(family, style, weight, url, range) {
+    return "@font-face{font-family:'" + family + "';font-style:" + style + ';font-weight:' + weight +
+      ';font-display:swap;src:url(' + url + ") format('woff2')" + (range ? ';unicode-range:' + range : '') + '}';
+  }
+
   /* بناء @font-face المطلوبة بس، من ملفات assets/fonts/ */
   function facesFor(families) {
     var out = [];
     (families || []).forEach(function (id) {
       var f = byId(id);
       if (!f) return;
+      var dir = 'assets/fonts/' + f.script + '/' + f.slug + '/';
       f.weights.forEach(function (w) {
-        var subset = f.script === 'ar' ? 'arabic' : 'latin';
-        out.push("@font-face{font-family:'" + f.family + "';font-style:normal;font-weight:" + w +
-          ";font-display:swap;src:url('assets/fonts/" + f.file + "-" + w + "-" + subset + ".woff2') format('woff2');}");
+        if (f.script === 'ar') {
+          out.push(face(f.family, 'normal', w, dir + w + '.woff2', f.rangeAr));
+        } else {
+          out.push(face(f.family, 'normal', w, dir + 'latin-' + w + '.woff2', f.rangeLat));
+          if (f.italic) out.push(face(f.family, 'italic', w, dir + 'latin-' + w + '-italic.woff2', f.rangeLat));
+        }
       });
     });
     return out.join('\n');
   }
 
-  /* CSS variables من التيبوغرافي — الصفحة العامة بتستهلكها */
+  /* متغيرات CSS لكل خانة — العربية من عائلة، واللاتيني من عائلة تانية في نفس الـ stack */
   function cssVars(typography) {
-    if (!typography) return '';
-    var v = [];
+    var out = [];
     SLOTS.forEach(function (slot) {
-      var s = typography[slot];
-      if (!s) return;
-      v.push('--typo-' + slot + '-font:' + cssStack(s.font, s.weight));
-      v.push('--typo-' + slot + '-latin:' + cssStack(s.latinFont || s.font, s.weight));
-      v.push('--typo-' + slot + '-weight:' + (s.weight || 400));
-      v.push('--typo-' + slot + '-size:' + (s.size || 15) + 'px');
-      v.push('--typo-' + slot + '-lh:' + (s.lineHeight || 1.8));
-      v.push('--typo-' + slot + '-track:' + (s.tracking || 0) + 'em');
-      v.push('--typo-' + slot + '-align:' + (s.align || 'center'));
+      var v = (typography && typography[slot]) || {};
+      var ar = byId(v.font), en = byId(v.latinFont);
+      var stack = [];
+      if (ar) stack.push("'" + ar.family + "'");
+      if (en) stack.push("'" + en.family + "'");
+      stack.push((en || ar || { fallback: 'sans-serif' }).fallback);
+      var p = '--typo-' + slot + '-';
+      out.push(p + 'font:' + stack.join(', '));
+      out.push(p + 'weight:' + (v.weight || 400));
+      out.push(p + 'size:' + (v.size || 15) + 'px');
+      out.push(p + 'lh:' + (v.lineHeight || 1.8));
+      out.push(p + 'track:' + (v.tracking || 0) + 'em');
+      out.push(p + 'align:' + (v.align || 'center'));
     });
-    return '.inv-page{' + v.join(';') + '}';
+    return '.inv-page{' + out.join(';') + '}';
+  }
+
+  function totalWeight() {
+    return { ar: list('ar').length, en: list('en').length };
   }
 
   window.FH_FONTS = {
-    FONTS: FONTS,
-    PAIRINGS: PAIRINGS,
-    SLOTS: SLOTS,
-    byId: byId,
-    cssStack: cssStack,
-    defaultTypography: defaultTypography,
-    usedFamilies: usedFamilies,
-    facesFor: facesFor,
-    cssVars: cssVars
+    FONTS: FONTS, PAIRINGS: PAIRINGS, SLOTS: SLOTS,
+    byId: byId, list: list, cssStack: cssStack, weightOptions: weightOptions,
+    defaultTypography: defaultTypography, usedFamilies: usedFamilies, facesFor: facesFor, cssVars: cssVars,
+    counts: totalWeight
   };
 })();

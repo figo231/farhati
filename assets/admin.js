@@ -98,7 +98,7 @@
           '<label class="tc"><span>عربي</span><select data-typo="' + slot + '" data-prop="font">' + fontOptions('ar', v.font) + '</select></label>' +
           '<label class="tc"><span>إنجليزي</span><select data-typo="' + slot + '" data-prop="latinFont">' + fontOptions('en', v.latinFont) + '</select></label>' +
           '<label class="tc"><span>وزن</span><select data-typo="' + slot + '" data-prop="weight">' +
-            (font ? font.weights : [400]).map(function (w) {
+            FH_FONTS.weightOptions(v.font, v.latinFont).map(function (w) {
               return '<option value="' + w + '" ' + (Number(v.weight) === w ? 'selected' : '') + '>' + w + '</option>';
             }).join('') + '</select></label>' +
           '<label class="tc"><span>حجم</span><input type="number" min="8" max="90" step="1" data-typo="' + slot + '" data-prop="size" value="' + (v.size || 15) + '"></label>' +
@@ -166,6 +166,7 @@
     if (state.view === 'editor') return renderEditor();
     if (state.view === 'clients') return renderClients();
     if (state.view === 'templates') return renderTemplates();
+    if (state.view === 'fonts') return renderFonts();
     return renderList();
   }
 
@@ -258,6 +259,36 @@
         (i18n.lang() === 'en' ? tpl.nameEn : tpl.nameAr) + '</div>' +
         '<div class="n">' + (i18n.lang() === 'en' ? tpl.nameEn : tpl.nameAr) + '</div></div>';
     }).join('') + '</div>';
+  }
+
+  function renderFonts() {
+    var lang = i18n.lang();
+    $('pageTitle').textContent = t('admin.fonts.title');
+    $('pageSub').textContent = t('admin.fonts.sub');
+    function card(f) {
+      var name = lang === 'en' ? f.labelEn : f.labelAr;
+      var sample = f.script === 'ar' ? 'أحمد وسارة' : 'Ahmed & Sara';
+      return '<div class="font-card">' +
+        '<div class="fc-top"><span class="fc-name">' + name + '</span>' +
+          (f.italic ? '<span class="fc-tag">' + t('admin.fonts.italic') + '</span>' : '') + '</div>' +
+        '<div class="fc-sample" style="font-family:\'' + f.family + '\', ' + f.fallback + '">' + sample + '</div>' +
+        '<div class="fc-weights">' + f.weights.map(function (w) {
+          return '<span style="font-family:\'' + f.family + '\', ' + f.fallback + ';font-weight:' + w + '">' + w + '</span>';
+        }).join('') + '</div>' +
+        '<div class="fc-foot">' + f.family + ' · ' + f.licence + '</div>' +
+      '</div>';
+    }
+    var ar = FH_FONTS.list('ar'), en = FH_FONTS.list('en');
+    $('view').innerHTML =
+      '<div class="font-summary">' +
+        '<div><b>' + ar.length + '</b><span>' + t('admin.fonts.arabic') + '</span></div>' +
+        '<div><b>' + en.length + '</b><span>' + t('admin.fonts.english') + '</span></div>' +
+        '<div class="fs-note">' + t('admin.fonts.licence') + '</div>' +
+      '</div>' +
+      '<h3 class="font-h">' + t('admin.fonts.arabic') + '</h3>' +
+      '<div class="font-grid" dir="rtl">' + ar.map(card).join('') + '</div>' +
+      '<h3 class="font-h">' + t('admin.fonts.english') + '</h3>' +
+      '<div class="font-grid" dir="ltr">' + en.map(card).join('') + '</div>';
   }
 
   /* ---------------- المحرر ---------------- */

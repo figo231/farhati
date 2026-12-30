@@ -56,6 +56,18 @@
 
   function applyTypography(inv) {
     var typo = typographyFor(inv);
+    // معاينة سريعة بخط معيّن: ?ar=<id>&en=<id> (بتُستخدم من لوحة الخطوط للمعاينة)
+    var arId = params.get('ar'), enId = params.get('en');
+    if ((arId || enId) && window.FH_FONTS) {
+      typo = JSON.parse(JSON.stringify(typo));
+      ['names', 'headings'].forEach(function (slot) {
+        if (!typo[slot]) return;
+        if (arId && FH_FONTS.byId(arId)) typo[slot].font = arId;
+        if (enId && FH_FONTS.byId(enId)) typo[slot].latinFont = enId;
+      });
+      if (arId && FH_FONTS.byId(arId) && typo.body) typo.body.font = arId;
+      typo.pairing = 'custom';
+    }
     var fams = FH_FONTS.usedFamilies(typo);
     var faces = $('fontFaces');
     if (faces) faces.textContent = FH_FONTS.facesFor(fams);
