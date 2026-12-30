@@ -1,0 +1,475 @@
+/* ============================================================
+   صفحة الدعوة — بترسم مصفوفة الأقسام (sections) بالقالب والثيم
+   نفس الرسم للوضع السريع والاستوديو.
+   ============================================================ */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var isPreview = params.get('preview') === '1';
+  var invitation = null;
+  var template = null;
+  var timer = null;
+  var opened = false;
+
+  var TYPE_TEXT = {
+    wedding:     { ar: 'دعوة زفاف',  en: 'Wedding invitation', tagAr: 'يتشرفان بدعوتكم لحضور حفل زفافهما', tagEn: 'request the pleasure of your company at their wedding celebration' },
+    engagement:  { ar: 'دعوة خطوبة', en: 'Engagement',         tagAr: 'يتشرفان بدعوتكم لحضور حفل خطوبتهما', tagEn: 'request the pleasure of your company at their engagement' },
+    birthday:    { ar: 'عيد ميلاد',  en: 'Birthday',           tagAr: 'تعالوا نحتفل سوا', tagEn: 'come and celebrate with us' },
+    anniversary: { ar: 'ذكرى جواز',  en: 'Anniversary',        tagAr: 'بنتشرف بدعوتكم للاحتفال بذكرى جوازنا', tagEn: 'please join us to celebrate our anniversary' },
+    graduation:  { ar: 'حفل تخرج',   en: 'Graduation',         tagAr: 'بنتشرف بحضوركم في حفل التخرج', tagEn: 'please join us to celebrate the graduation' },
+    other:       { ar: 'دعوة',       en: 'Invitation',         tagAr: 'بنتشرف بدعوتكم', tagEn: 'you are invited' }
+  };
+
+  var L = function (obj) { return i18n.lang() === 'en' ? obj.en : obj.ar; };
+  var typeOf = function (inv) { return TYPE_TEXT[inv.event_type] || TYPE_TEXT.other; };
+
+  function slugFromUrl() {
+    var m = location.pathname.match(/\/i\/([^\/?#]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    return params.get('slug') || '';
+  }
+
+  function findTemplate(id) {
+    var list = window.FH_TEMPLATES || [];
+    return list.filter(function (t) { return t.id === id; })[0] || list[0];
+  }
+
+  /* ---------- الثيم ---------- */
+  function applyTheme(inv) {
+    template = findTemplate(inv.template_id);
+    var theme = Object.assign({}, template.theme || {}, inv.theme || {});
+    $('templateCss').textContent = template.css || '';
+    document.body.setAttribute('data-template', template.id);
+
+    var vars = [
+      '--bg:' + theme.bg, '--bg-2:' + theme.bg2, '--ink:' + theme.ink, '--muted:' + theme.muted,
+      '--accent:' + theme.accent, '--accent-2:' + (theme.accent2 || theme.accent), '--line:' + theme.line,
+      '--card:' + theme.card, '--radius:' + theme.radius,
+      '--display:' + theme.display, '--body:' + theme.body
+    ].join(';');
+    $('themeOverride').textContent = '.inv-page{' + vars + '}';
+
+    var dark = /^#(0|1|2|3)/.test(String(theme.bg || '#fff'));
+    var meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.setAttribute('content', theme.bg || '#faf6ee');
+    document.body.classList.toggle('dark-theme', dark);
+    document.body.className += ' anim-' + (theme.anim || 'fade');
+  }
+
+  /* ---------- بناء الأقسام ---------- */
+  function sectionEl(tag, cls) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    return el;
+  }
+
+  function renderSections(inv) {
+    var root = $('inv');
+    root.innerHTML = '';
+    var sections = (inv.sections && inv.sections.length) ? inv.sections : FH_SECTIONS.defaultSections();
+    var type = typeOf(inv);
+    var isEn = i18n.lang() === 'en';
+
+    sections.forEach(function (sec) {
+      if (sec.hidden) return;
+      var node = buildSection(sec, inv, type, isEn);
+      if (node) {
+        node.setAttribute('data-section', sec.type);
+        node.setAttribute('data-anim', (template.theme || {}).anim || 'fade');
+        root.appendChild(node);
+      }
+    });
+  }
+
+  function buildSection(sec, inv, type, isEn) {
+    var p = sec.props || {};
+    switch (sec.type) {
+      case 'hero': return heroSection(inv, type, isEn, p);
+      case 'countdown': return countdownSection();
+      case 'cover': return coverSection(inv);
+      case 'details': return detailsSection(inv, p, isEn);
+      case 'gallery': return gallerySection(inv, p);
+      case 'video': return videoSection(inv, p);
+      case 'message': return messageSection(inv, p);
+      case 'calendar': return calendarSection(inv, p);
+      case 'closing': return closingSection(p);
+      default: return null;
+    }
+  }
+
+  function headingNode(text, fallback) {
+    var h = document.createElement('h2');
+    h.textContent = text || fallback;
+    return h;
+  }
+
+  function heroSection(inv, type, isEn, props) {
+    var sec = sectionEl('section', 'hero');
+    var kicker = sectionEl('div', 'kicker');
+    kicker.textContent = L(type);
+    sec.appendChild(kicker);
+
+    var names = sectionEl('h1', 'names');
+    var n1 = document.createElement('span'); n1.textContent = inv.name1 || '';
+    names.appendChild(n1);
+    if (inv.name2) {
+      var em = document.createElement('em');
+      em.textContent = isEn ? 'and' : 'و';
+      names.appendChild(em);
+      var n2 = document.createElement('span'); n2.textContent = inv.name2;
+      names.appendChild(n2);
+    }
+    sec.appendChild(names);
+
+    if (props.showTagline !== false) {
+      var tag = sectionEl('p', 'tagline');
+      tag.textContent = inv.tagline || (isEn ? type.tagEn : type.tagAr);
+      sec.appendChild(tag);
+    }
+
+    sec.appendChild(sectionEl('div', 'rule')).appendChild(document.createElement('span'));
+
+    var when = sectionEl('div', 'when');
+    var d = sectionEl('div', 'when-date');
+    d.textContent = isEn ? FH.fmtDateEn(inv.starts_at, inv.timezone) : FH.fmtDateAr(inv.starts_at, inv.timezone);
+    var t = sectionEl('div', 'when-time');
+    t.textContent = (isEn ? FH.fmtTimeEn(inv.starts_at, inv.timezone) : FH.fmtTimeAr(inv.starts_at, inv.timezone)) + ' · ' + FH.cityName(inv.timezone, isEn);
+    when.appendChild(d); when.appendChild(t);
+    sec.appendChild(when);
+    return sec;
+  }
+
+  function countdownSection() {
+    var sec = sectionEl('section', 'countdown');
+    [['cdD', 'invite.days'], ['cdH', 'invite.hours'], ['cdM', 'invite.minutes'], ['cdS', 'invite.seconds']].forEach(function (pair) {
+      var cd = sectionEl('div', 'cd');
+      var b = document.createElement('b'); b.id = pair[0]; b.textContent = '—';
+      var s = document.createElement('span'); s.setAttribute('data-i18n', pair[1]);
+      cd.appendChild(b); cd.appendChild(s);
+      sec.appendChild(cd);
+    });
+    var cel = sectionEl('section', 'celebrate');
+    cel.id = 'celebrate';
+    cel.hidden = true;
+    cel.setAttribute('data-i18n', 'invite.celebrated');
+    var frag = document.createDocumentFragment();
+    frag.appendChild(sec); frag.appendChild(cel);
+    var wrap = sectionEl('div', 'countdown-wrap');
+    wrap.appendChild(frag);
+    return wrap;
+  }
+
+  function coverSection(inv) {
+    if (!inv.cover_url) return null;
+    var sec = sectionEl('figure', 'cover');
+    var frame = sectionEl('div', 'frame');
+    var img = document.createElement('img');
+    img.src = inv.cover_url; img.alt = '';
+    frame.appendChild(img);
+    sec.appendChild(frame);
+    return sec;
+  }
+
+  function detailsSection(inv, props, isEn) {
+    if (!inv.venue && !inv.address) return null;
+    var sec = sectionEl('section', 'details');
+    sec.appendChild(headingNode(props.heading, i18n.t('invite.place')));
+    var v = sectionEl('div', 'venue'); v.textContent = inv.venue || '';
+    var a = sectionEl('div', 'addr'); a.textContent = inv.address || '';
+    sec.appendChild(v); sec.appendChild(a);
+
+    var acts = sectionEl('div', 'actions');
+    var map = document.createElement('a');
+    map.className = 'btn'; map.target = '_blank'; map.rel = 'noopener';
+    map.href = inv.map_url || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([inv.venue, inv.address].filter(Boolean).join(' - ')));
+    map.textContent = i18n.t('invite.map');
+    acts.appendChild(map);
+    sec.appendChild(acts);
+    return sec;
+  }
+
+  function gallerySection(inv, props) {
+    var photos = (inv.photos || []).filter(Boolean);
+    if (!photos.length) return null;
+    var sec = sectionEl('section', 'gallery');
+    sec.appendChild(headingNode(props.heading, i18n.t('invite.gallery')));
+    var grid = sectionEl('div', 'gal-grid');
+    photos.forEach(function (url) {
+      var fig = document.createElement('figure');
+      var img = document.createElement('img');
+      img.src = url; img.loading = 'lazy'; img.alt = '';
+      fig.appendChild(img);
+      fig.onclick = function () { openLightbox(url); };
+      grid.appendChild(fig);
+    });
+    sec.appendChild(grid);
+    return sec;
+  }
+
+  function videoSection(inv, props) {
+    if (!inv.video_url) return null;
+    var sec = sectionEl('section', 'video');
+    sec.appendChild(headingNode(props.heading, i18n.t('invite.video')));
+    var v = document.createElement('video');
+    v.src = inv.video_url; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    sec.appendChild(v);
+    return sec;
+  }
+
+  function messageSection(inv, props) {
+    if (!inv.message) return null;
+    var sec = sectionEl('section', 'message');
+    sec.appendChild(headingNode(props.heading, i18n.t('invite.message')));
+    var p = document.createElement('p');
+    p.textContent = inv.message;
+    sec.appendChild(p);
+    return sec;
+  }
+
+  function calendarSection(inv, props) {
+    var sec = sectionEl('section', 'calendar');
+    sec.appendChild(headingNode(props.heading, i18n.t('invite.calendar.heading')));
+
+    var note = sectionEl('p', 'cal-note');
+    note.textContent = i18n.t('invite.calendar.note');
+    sec.appendChild(note);
+
+    var acts = sectionEl('div', 'cal-actions');
+
+    var ics = document.createElement('button');
+    ics.type = 'button';
+    ics.className = 'btn solid';
+    ics.innerHTML = '<span aria-hidden="true">▤</span> ' + i18n.t('invite.calendar.ics');
+    ics.onclick = function () { FH_CAL.downloadIcs(inv, i18n.lang()); };
+    acts.appendChild(ics);
+
+    if (props.showGoogle !== false) {
+      var g = document.createElement('a');
+      g.className = 'btn';
+      g.target = '_blank';
+      g.rel = 'noopener';
+      g.href = FH_CAL.googleUrl(inv, i18n.lang());
+      g.innerHTML = '<span aria-hidden="true">＋</span> ' + i18n.t('invite.calendar.google');
+      acts.appendChild(g);
+    }
+    sec.appendChild(acts);
+
+    var when = sectionEl('div', 'cal-when');
+    var isEn = i18n.lang() === 'en';
+    when.textContent = (isEn ? FH.fmtDateEn(inv.starts_at, inv.timezone) : FH.fmtDateAr(inv.starts_at, inv.timezone)) +
+      ' · ' + (isEn ? FH.fmtTimeEn(inv.starts_at, inv.timezone) : FH.fmtTimeAr(inv.starts_at, inv.timezone));
+    sec.appendChild(when);
+    return sec;
+  }
+
+  function closingSection(props) {
+    var sec = sectionEl('footer', 'closing');
+    var line = sectionEl('div', 'closing-line');
+    line.textContent = props.text || i18n.t('invite.closing');
+    var mono = sectionEl('div', 'mono');
+    mono.textContent = 'فرحتي';
+    sec.appendChild(line); sec.appendChild(mono);
+    return sec;
+  }
+
+  function openLightbox(url) {
+    $('lightboxImg').src = url;
+    $('lightbox').hidden = false;
+  }
+  $('lightbox').addEventListener('click', function () { $('lightbox').hidden = true; });
+
+  /* ---------- عدّاد ---------- */
+  function startCountdown(iso) {
+    var target = FH.toDate(iso);
+    var cel = $('celebrate');
+    if (timer) clearInterval(timer);
+    if (!target) return;
+
+    function tick() {
+      var cd = document.querySelector('.countdown');
+      if (!cd) return;
+      var diff = target.getTime() - Date.now();
+      if (diff <= 0) {
+        cd.hidden = true;
+        if (cel) cel.hidden = false;
+        clearInterval(timer);
+        return;
+      }
+      /* كل مرة بنحسب من الساعة الحقيقية، فلو التاب كان نايم الأرقام بتتصلح لوحدها */
+      var total = Math.max(0, Math.floor(diff / 1000));
+      var d = Math.floor(total / 86400);
+      var h = Math.floor((total % 86400) / 3600);
+      var m = Math.floor((total % 3600) / 60);
+      var s = total % 60;
+      var set = function (id, val) { var el = $(id); if (el) el.textContent = val; };
+      set('cdD', String(d));
+      set('cdH', FH.pad2(h));
+      set('cdM', FH.pad2(m));
+      set('cdS', FH.pad2(s));
+    }
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
+  /* ---------- حركة الظهور ---------- */
+  function observeSections() {
+    var nodes = document.querySelectorAll('[data-section]');
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(function (n) { n.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach(function (n) { io.observe(n); });
+  }
+
+  /* ---------- الفتح ---------- */
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('openScreen').classList.add('gone');
+    document.body.classList.remove('locked');
+    $('inv').hidden = false;
+    requestAnimationFrame(function () { $('inv').classList.add('ready'); });
+    setTimeout(function () { $('openScreen').style.display = 'none'; }, reduce ? 0 : 800);
+    if (!$('musicBtn').hidden) startMusic();
+  }
+  $('openBtn').addEventListener('click', openInvitation);
+
+  function startMusic() {
+    var audio = $('audio');
+    if (!audio.src) return;
+    audio.play().then(function () {
+      $('musicBtn').classList.add('playing');
+      $('musicBtn').textContent = '❚❚';
+    }).catch(function () {});
+  }
+  $('musicBtn').addEventListener('click', function () {
+    var audio = $('audio');
+    if (audio.paused) startMusic();
+    else { audio.pause(); $('musicBtn').classList.remove('playing'); $('musicBtn').textContent = '♪'; }
+  });
+
+  /* ---------- رسم كامل ---------- */
+  function render(inv) {
+    invitation = inv;
+    applyTheme(inv);
+    renderSections(inv);
+    i18n.apply(document);
+
+    var isEn = i18n.lang() === 'en';
+    var type = typeOf(inv);
+    $('openKicker').textContent = L(type);
+    $('openNames').textContent = inv.name2 ? (inv.name1 + ' ' + (isEn ? '&' : 'و') + ' ' + inv.name2) : inv.name1;
+    document.title = (inv.name2 ? inv.name1 + ' و' + inv.name2 : inv.name1) + ' · فرحتي';
+
+    if (inv.music_enabled && inv.music_url) {
+      $('audio').src = inv.music_url;
+      $('musicBtn').hidden = false;
+    } else {
+      $('musicBtn').hidden = true;
+    }
+
+    startCountdown(inv.starts_at);
+    observeSections();
+    document.documentElement.lang = i18n.lang();
+    document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+  }
+
+  function unavailable() {
+    $('openScreen').classList.add('gone');
+    $('openScreen').style.display = 'none';
+    $('inv').hidden = true;
+    $('unavailable').hidden = false;
+    document.title = i18n.t('invite.notfound.title');
+    document.body.classList.remove('locked');
+  }
+
+  /* ---------- اللغة ---------- */
+  document.addEventListener('fh:lang', function () {
+    if (!invitation) return;
+    render(invitation);
+    if (opened) { $('inv').hidden = false; $('inv').classList.add('ready'); $('openScreen').style.display = 'none'; }
+  });
+
+  function addLangToggle() {
+    if (isPreview) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = i18n.lang() === 'ar' ? 'EN' : 'ع';
+    btn.style.cssText = 'position:fixed;inset-inline-end:14px;top:14px;z-index:50;width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.35);background:rgba(255,255,255,.62);backdrop-filter:blur(6px);font-size:12px;color:#333;';
+    btn.onclick = function () {
+      i18n.setLang(i18n.lang() === 'ar' ? 'en' : 'ar');
+      btn.textContent = i18n.lang() === 'ar' ? 'EN' : 'ع';
+    };
+    document.body.appendChild(btn);
+  }
+
+  /* ---------- تشغيل ---------- */
+  function boot() {
+    i18n.init();
+    addLangToggle();
+
+    if (isPreview && !params.get('template') && !params.get('id')) {
+      document.body.classList.remove('locked');
+      $('openScreen').style.display = 'none';
+      $('inv').hidden = false;
+      $('inv').classList.add('ready');
+      opened = true;
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'fh:preview' && e.data.invitation) {
+          render(e.data.invitation);
+          $('openScreen').style.display = 'none';
+          $('inv').hidden = false;
+          $('inv').classList.add('ready');
+        }
+      });
+      window.parent.postMessage({ type: 'fh:preview-ready' }, '*');
+      return;
+    }
+
+    var demoId = params.get('template');
+    if (demoId) {
+      var t = findTemplate(demoId);
+      var demo = Object.assign({
+        id: 'demo', template_id: t.id, photos: [], cover_url: '', video_url: '', music_url: '',
+        music_enabled: false, timezone: 'Africa/Cairo', sections: FH_SECTIONS.defaultSections()
+      }, t.demo || {});
+      render(demo);
+      if (isPreview) {
+        document.body.classList.remove('locked');
+        $('openScreen').style.display = 'none';
+        $('inv').hidden = false;
+        $('inv').classList.add('ready');
+        opened = true;
+      }
+      return;
+    }
+
+    if (isPreview && params.get('id')) {
+      api.invitations.get(params.get('id')).then(function (inv) {
+        if (!inv) return unavailable();
+        render(inv);
+        document.body.classList.remove('locked');
+        $('openScreen').style.display = 'none';
+        $('inv').hidden = false;
+        $('inv').classList.add('ready');
+        opened = true;
+      }).catch(unavailable);
+      return;
+    }
+
+    var slug = slugFromUrl();
+    if (!slug) return unavailable();
+    api.invitations.getBySlug(slug).then(function (inv) {
+      if (!inv || inv.published === false) return unavailable();
+      render(inv);
+    }).catch(unavailable);
+  }
+
+  boot();
+})();
