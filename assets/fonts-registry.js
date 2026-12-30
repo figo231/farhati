@@ -26,7 +26,7 @@
     minimal: { ar: 'plex-arabic', en: 'montserrat',         labelAr: 'مينيمال',      labelEn: 'Minimal' }
   };
 
-  var SLOTS = ['names', 'headings', 'body', 'buttons'];
+  var SLOTS = ['names', 'headings', 'sectionHeadings', 'body', 'buttons'];
 
   function byId(id) {
     for (var i = 0; i < FONTS.length; i++) if (FONTS[i].id === id) return FONTS[i];
@@ -46,6 +46,7 @@
       pairing: pairingKey || 'luxury',
       names:    { font: pair.ar, weight: 700, size: 52, lineHeight: 1.25, tracking: 0, align: 'center', latinFont: pair.en },
       headings: { font: pair.ar, weight: 500, size: 26, lineHeight: 1.5, tracking: 0, align: 'center', latinFont: pair.en },
+      sectionHeadings: { font: 'plex-arabic', weight: 600, size: 11, lineHeight: 1.6, tracking: 0.3, align: 'center', latinFont: 'montserrat' },
       body:     { font: 'plex-arabic', weight: 400, size: 15, lineHeight: 2, tracking: 0, align: 'center', latinFont: 'dm-sans' },
       buttons:  { font: 'plex-arabic', weight: 600, size: 13, lineHeight: 1.4, tracking: 0.02, align: 'center', latinFont: 'montserrat' }
     };

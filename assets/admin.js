@@ -63,6 +63,63 @@
     return (window.FH_TEMPLATES || []).filter(function (x) { return x.id === id; })[0] || window.FH_TEMPLATES[0];
   }
 
+  function currentTypography(d) {
+    if (d.theme && d.theme.typography && d.theme.typography.names) return d.theme.typography;
+    var tpl = templateById(d.template_id);
+    return FH_FONTS.defaultTypography((tpl && tpl.pairing) || 'luxury');
+  }
+
+  function fontOptions(script, selected) {
+    return FH_FONTS.FONTS.filter(function (f) { return f.script === script; }).map(function (f) {
+      return '<option value="' + f.id + '" ' + (selected === f.id ? 'selected' : '') + '>' + (i18n.lang() === 'en' ? f.labelEn : f.labelAr) + '</option>';
+    }).join('');
+  }
+
+  function typographyPanel(d) {
+    var typo = currentTypography(d);
+    var slotNames = {
+      names: 'الأسماء', headings: 'العناوين الرئيسية', sectionHeadings: 'عناوين الأقسام',
+      body: 'النص الأساسي', buttons: 'الأزرار'
+    };
+    var presets = Object.keys(FH_FONTS.PAIRINGS).map(function (k) {
+      var p = FH_FONTS.PAIRINGS[k];
+      var on = typo.pairing === k ? ' on' : '';
+      return '<button type="button" class="pair-btn' + on + '" data-pairing="' + k + '">' +
+        (i18n.lang() === 'en' ? p.labelEn : p.labelAr) +
+        '<small>' + FH_FONTS.byId(p.ar).labelEn + ' + ' + FH_FONTS.byId(p.en).labelEn + '</small></button>';
+    }).join('');
+
+    var rows = FH_FONTS.SLOTS.map(function (slot) {
+      var v = typo[slot] || {};
+      var font = FH_FONTS.byId(v.font);
+      return '<div class="type-row">' +
+        '<div class="type-name">' + slotNames[slot] + '</div>' +
+        '<div class="type-controls">' +
+          '<label class="tc"><span>عربي</span><select data-typo="' + slot + '" data-prop="font">' + fontOptions('ar', v.font) + '</select></label>' +
+          '<label class="tc"><span>إنجليزي</span><select data-typo="' + slot + '" data-prop="latinFont">' + fontOptions('en', v.latinFont) + '</select></label>' +
+          '<label class="tc"><span>وزن</span><select data-typo="' + slot + '" data-prop="weight">' +
+            (font ? font.weights : [400]).map(function (w) {
+              return '<option value="' + w + '" ' + (Number(v.weight) === w ? 'selected' : '') + '>' + w + '</option>';
+            }).join('') + '</select></label>' +
+          '<label class="tc"><span>حجم</span><input type="number" min="8" max="90" step="1" data-typo="' + slot + '" data-prop="size" value="' + (v.size || 15) + '"></label>' +
+          '<label class="tc"><span>سطر</span><input type="number" min="1" max="3" step="0.05" data-typo="' + slot + '" data-prop="lineHeight" value="' + (v.lineHeight || 1.8) + '"></label>' +
+          '<label class="tc"><span>تباعد</span><input type="number" min="-0.1" max="0.6" step="0.01" data-typo="' + slot + '" data-prop="tracking" value="' + (v.tracking || 0) + '"></label>' +
+          '<label class="tc"><span>محاذاة</span><select data-typo="' + slot + '" data-prop="align">' +
+            [['center','وسط'],['right','يمين'],['left','شمال']].map(function (a) {
+              return '<option value="' + a[0] + '" ' + ((v.align || 'center') === a[0] ? 'selected' : '') + '>' + a[1] + '</option>';
+            }).join('') + '</select></label>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="card">' +
+      '<h3>الخطوط — لكل دعوة اختيارها</h3>' +
+      '<div class="pair-presets">' + presets + '</div>' +
+      '<div class="type-table">' + rows + '</div>' +
+      '<div style="margin-top:10px"><button class="link-btn" type="button" data-act="typo-reset">رجّع خطوط القالب</button></div>' +
+    '</div>';
+  }
+
   function blankInvitation() {
     var tpl = window.FH_TEMPLATES[0];
     return {
@@ -260,6 +317,7 @@
         '<h3>' + t('admin.editor.template') + '</h3>' +
         '<div class="tpl-pick">' + tplOptions + '</div>' +
       '</div>' +
+      typographyPanel(d) +
 
       '<div class="card">' +
         '<h3>الصور والفيديو والموسيقى</h3>' +
@@ -432,6 +490,30 @@
       });
     });
 
+    document.querySelectorAll('[data-typo]').forEach(function (el) {
+      el.addEventListener('change', function () {
+        var slot = el.dataset.typo;
+        var prop = el.dataset.prop;
+        var typo = currentTypography(state.draft);
+        typo[slot] = typo[slot] || {};
+        typo[slot][prop] = (prop === 'font' || prop === 'latinFont' || prop === 'align') ? el.value : Number(el.value);
+        typo.pairing = typo.pairing || 'custom';
+        state.draft.theme = state.draft.theme || {};
+        state.draft.theme.typography = typo;
+        if (prop === 'font') renderEditor();
+        pushPreview();
+      });
+    });
+
+    document.querySelectorAll('[data-pairing]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.draft.theme = state.draft.theme || {};
+        state.draft.theme.typography = FH_FONTS.defaultTypography(b.dataset.pairing);
+        renderEditor();
+        pushPreview();
+      });
+    });
+
     document.querySelectorAll('[data-tab]').forEach(function (b) {
       b.onclick = function () { state.tab = b.dataset.tab; renderEditor(); };
     });
@@ -544,6 +626,7 @@
       state.draft.template_id = el.dataset.id;
       if (state.isNew) state.draft.sections = FH_SECTIONS.defaultSections();
       state.draft.theme = {};
+      state.draft.theme.typography = FH_FONTS.defaultTypography((templateById(el.dataset.id) || {}).pairing || 'luxury');
       renderEditor();
       pushPreview();
     }
@@ -563,6 +646,12 @@
       pushPreview();
     }
     if (act === 'theme-reset') { state.draft.theme = {}; renderEditor(); pushPreview(); }
+    if (act === 'typo-reset') {
+      state.draft.theme = state.draft.theme || {};
+      delete state.draft.theme.typography;
+      renderEditor();
+      pushPreview();
+    }
   });
 
   $('newInvBtn').onclick = function () {

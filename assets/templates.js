@@ -5,6 +5,7 @@
 window.FH_TEMPLATES = [
   {
     id: 'royal-luxury',
+    pairing: 'luxury',
     nameAr: 'ملكي فاخر',
     nameEn: 'Royal luxury',
     type: 'wedding',
@@ -28,6 +29,7 @@ window.FH_TEMPLATES = [
   },
   {
     id: 'classic-romantic',
+    pairing: 'elegant',
     nameAr: 'كلاسيك رومانسي',
     nameEn: 'Classic romantic',
     type: 'wedding',
@@ -53,6 +55,7 @@ window.FH_TEMPLATES = [
   },
   {
     id: 'minimal-modern',
+    pairing: 'minimal',
     nameAr: 'مينيمال حديث',
     nameEn: 'Minimal modern',
     type: 'wedding',
@@ -76,6 +79,7 @@ window.FH_TEMPLATES = [
   },
   {
     id: 'floral',
+    pairing: 'elegant',
     nameAr: 'زهور',
     nameEn: 'Floral',
     type: 'wedding',
@@ -101,6 +105,7 @@ window.FH_TEMPLATES = [
   },
   {
     id: 'gold-elegance',
+    pairing: 'luxury',
     nameAr: 'ذهبي أنيق',
     nameEn: 'Gold elegance',
     type: 'wedding',
@@ -120,6 +125,7 @@ window.FH_TEMPLATES = [
   },
   {
     id: 'contemporary-arabic',
+    pairing: 'modern',
     nameAr: 'عربي معاصر',
     nameEn: 'Contemporary Arabic',
     type: 'wedding',

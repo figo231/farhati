@@ -35,6 +35,23 @@
   }
 
   /* ---------- الثيم ---------- */
+  function typographyFor(inv) {
+    var saved = inv && inv.theme && inv.theme.typography;
+    if (saved && saved.names) return saved;
+    var tpl = findTemplate(inv && inv.template_id);
+    return FH_FONTS.defaultTypography((tpl && tpl.pairing) || 'luxury');
+  }
+
+  function applyTypography(inv) {
+    var typo = typographyFor(inv);
+    var fams = FH_FONTS.usedFamilies(typo);
+    var faces = $('fontFaces');
+    if (faces) faces.textContent = FH_FONTS.facesFor(fams);
+    var vars = $('typoVars');
+    if (vars) vars.textContent = FH_FONTS.cssVars(typo);
+    document.body.setAttribute('data-pairing', typo.pairing || 'custom');
+  }
+
   function applyTheme(inv) {
     template = findTemplate(inv.template_id);
     var theme = Object.assign({}, template.theme || {}, inv.theme || {});
@@ -358,6 +375,7 @@
   function render(inv) {
     invitation = inv;
     applyTheme(inv);
+    applyTypography(inv);
     renderSections(inv);
     i18n.apply(document);
 

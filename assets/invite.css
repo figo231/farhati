@@ -36,13 +36,20 @@
 .seal{
   width:92px;height:92px;margin:0 auto 26px;border-radius:50%;
   border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;
-  font-family:var(--display);font-size:34px;color:var(--accent);
+  font-family:var(--typo-headings-font, var(--display));font-size:34px;color:var(--accent);
   background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.18), transparent 60%);
   animation:sealPulse 3.2s ease-in-out infinite;
 }
 @keyframes sealPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(164,129,63,.18)}50%{transform:scale(1.03);box-shadow:0 0 0 14px rgba(164,129,63,0)}}
 .open-kicker{font-size:10.5px;letter-spacing:.4em;color:var(--accent);margin-bottom:14px}
-.open-names{font-family:var(--display);font-size:clamp(26px,7vw,38px);line-height:1.4;margin-bottom:30px}
+.open-names{
+  font-family:var(--typo-names-font, var(--display));
+  font-weight:var(--typo-names-weight, 700);
+  font-size:min(calc(var(--typo-names-size, 52px) * .72), 8.5vw);
+  line-height:var(--typo-names-lh, 1.3);
+  letter-spacing:var(--typo-names-track, 0);
+  margin-bottom:30px;
+}
 .open-btn{
   border:1px solid var(--accent);background:transparent;color:var(--accent);
   padding:14px 30px;font-size:13.5px;letter-spacing:.06em;
@@ -64,13 +71,20 @@
 /* ---------- الهيرو ---------- */
 .hero{padding:clamp(44px,11vw,84px) clamp(20px,6vw,40px) clamp(24px,5vw,34px);text-align:center;position:relative}
 .kicker{
-  font-size:10.5px;letter-spacing:.34em;color:var(--accent);
+  font-family:var(--typo-sectionHeadings-font, inherit);
+  font-weight:var(--typo-sectionHeadings-weight, 600);
+  font-size:var(--typo-sectionHeadings-size, 10.5px);
+  letter-spacing:var(--typo-sectionHeadings-track, .34em);
+  color:var(--accent);
   display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:clamp(22px,5vw,32px);
 }
 .kicker::before,.kicker::after{content:'';height:1px;width:clamp(26px,9vw,58px);background:currentColor;opacity:.45}
 .names{
-  font-family:var(--display);font-weight:700;margin:0;
-  font-size:clamp(40px,12vw,74px);line-height:1.14;
+  font-family:var(--typo-names-font, var(--display));font-weight:var(--typo-names-weight,700);margin:0;
+  font-size:min(var(--typo-names-size, 52px), 13vw);
+  line-height:var(--typo-names-lh,1.2);
+  letter-spacing:var(--typo-names-track,0);
+  text-align:var(--typo-names-align,center);
   display:flex;flex-direction:column;align-items:center;gap:2px;
 }
 .names em{
@@ -78,8 +92,13 @@
   letter-spacing:.12em;margin:8px 0;opacity:.9;
 }
 .tagline{
-  margin:clamp(16px,4vw,22px) auto 0;max-width:26em;
-  font-size:clamp(13px,3.4vw,15px);color:var(--muted);line-height:2;
+  margin:clamp(16px,4vw,22px) auto 0;max-width:26em;color:var(--muted);
+  font-family:var(--typo-body-font, inherit);
+  font-weight:var(--typo-body-weight, 400);
+  font-size:var(--typo-body-size, 15px);
+  line-height:var(--typo-body-lh, 2);
+  letter-spacing:var(--typo-body-track, 0);
+  text-align:var(--typo-body-align, center);
 }
 .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:clamp(22px,5vw,30px) auto 0;color:var(--accent)}
 .rule::before,.rule::after{content:'';height:1px;width:clamp(36px,14vw,84px);background:currentColor;opacity:.4}
@@ -111,16 +130,38 @@
 
 /* ---------- التفاصيل ---------- */
 .details{margin:clamp(30px,7vw,44px) clamp(20px,6vw,40px) 0;text-align:center}
-.details h2,.gallery h2,.video h2,.message h2,.rsvp h2{
-  font-size:10.5px;letter-spacing:.3em;color:var(--accent);font-weight:600;margin:0 0 16px;
+.details h2,.gallery h2,.video h2,.message h2,.rsvp h2,.calendar h2{
+  font-family:var(--typo-sectionHeadings-font, inherit);
+  font-weight:var(--typo-sectionHeadings-weight, 600);
+  font-size:var(--typo-sectionHeadings-size, 10.5px);
+  letter-spacing:var(--typo-sectionHeadings-track, .3em);
+  text-align:var(--typo-sectionHeadings-align, center);
+  color:var(--accent);margin:0 0 16px;
 }
-.venue{font-family:var(--display);font-size:clamp(21px,5.6vw,27px);line-height:1.5}
-.addr{color:var(--muted);font-size:13px;line-height:1.9;margin-top:6px}
+.venue{
+  font-family:var(--typo-headings-font, var(--display));
+  font-weight:var(--typo-headings-weight, 500);
+  font-size:min(var(--typo-headings-size, 26px), 7.5vw);
+  line-height:var(--typo-headings-lh, 1.5);
+  letter-spacing:var(--typo-headings-track, 0);
+  text-align:var(--typo-headings-align, center);
+}
+.addr{
+  color:var(--muted);margin-top:6px;
+  font-family:var(--typo-body-font, inherit);
+  font-size:calc(var(--typo-body-size, 15px) - 2px);
+  line-height:var(--typo-body-lh, 1.9);
+  letter-spacing:var(--typo-body-track, 0);
+}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border:1px solid var(--accent);color:var(--accent);background:transparent;
-  padding:12px 20px;font-size:12.5px;letter-spacing:.03em;border-radius:var(--radius);
+  padding:12px 20px;border-radius:var(--radius);
+  font-family:var(--typo-buttons-font, inherit);
+  font-weight:var(--typo-buttons-weight, 500);
+  font-size:var(--typo-buttons-size, 12.5px);
+  letter-spacing:var(--typo-buttons-track, .03em);
   transition:background .18s,color .18s;
 }
 .btn:hover{background:var(--accent);color:var(--bg)}
@@ -141,7 +182,14 @@
 
 /* ---------- رسالة ---------- */
 .message{margin:clamp(30px,7vw,44px) clamp(20px,6vw,40px) 0;text-align:center}
-.message p{font-family:var(--display);font-size:clamp(17px,4.4vw,21px);line-height:2;margin:0;color:var(--ink)}
+.message p{
+  font-family:var(--typo-headings-font, var(--display));
+  font-weight:var(--typo-headings-weight, 500);
+  font-size:min(var(--typo-headings-size, 22px), 6vw);
+  line-height:var(--typo-headings-lh, 1.9);
+  letter-spacing:var(--typo-headings-track, 0);
+  margin:0;color:var(--ink);
+}
 
 /* ---------- RSVP ---------- */
 .rsvp{margin:clamp(34px,8vw,50px) clamp(20px,6vw,40px) 0;text-align:center}
@@ -174,7 +222,14 @@
   margin:clamp(40px,9vw,60px) clamp(20px,6vw,40px) 0;text-align:center;
   border-top:1px solid var(--line);padding-top:26px;
 }
-.closing-line{font-family:var(--display);font-size:clamp(20px,5vw,26px);color:var(--accent)}
+.closing-line{
+  font-family:var(--typo-headings-font, var(--display));
+  font-weight:var(--typo-headings-weight, 500);
+  font-size:min(var(--typo-headings-size, 24px), 6.5vw);
+  line-height:var(--typo-headings-lh, 1.4);
+  letter-spacing:var(--typo-headings-track, 0);
+  color:var(--accent);
+}
 .closing .mono{font-family:var(--body);font-size:10px;letter-spacing:.3em;color:var(--muted);margin-top:10px}
 
 /* ---------- موسيقى + لايت بوكس ---------- */
