@@ -143,6 +143,8 @@
       stack.push((en || ar || { fallback: 'sans-serif' }).fallback);
       var p = '--typo-' + slot + '-';
       out.push(p + 'font:' + stack.join(', '));
+      /* نفس العائلة بس بترتيب لاتيني أولاً — للنصوص اللاتينية جوه القوالب */
+      out.push(p + 'latin:' + ((en ? "'" + en.family + "', " : '') + ((en || ar || { fallback: 'serif' }).fallback)));
       out.push(p + 'weight:' + (v.weight || 400));
       out.push(p + 'size:' + (v.size || 15) + 'px');
       out.push(p + 'lh:' + (v.lineHeight || 1.8));

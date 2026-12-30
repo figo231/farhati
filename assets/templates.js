@@ -260,7 +260,127 @@ window.FH_TEMPLATES = [
     demo: { name1: 'علي حمدي', name2: 'فرح إبراهيم', starts_at: '2027-04-23T19:00:00+02:00', venue: 'قاعة البستان', address: 'مدينة نصر، القاهرة', message: 'هدوء، دفء، وحضوركم.' }
   },
   /* 16 — بريميوم: على مستوى المرجع */
-  
+  {
+    id: 'premium-reference', nameAr: 'بريميوم — مستوى المرجع', nameEn: 'Premium — Reference', pairing: 'luxury', layout: 'premium', type: 'wedding',
+    theme: { bg: '#faf7f2', bg2: '#f4efe6', ink: '#2b241d', muted: '#6b5e50', accent: '#8c6d3f', line: 'rgba(140,109,63,.28)', card: '#fffdf9', radius: '18px', anim: 'fade' },
+    /* التنسيق الزخرفي (اختاره كريم): Aref Ruqaa + Cinzel + El Messiri + Tajawal */
+    typography: { names: { font: 'aref-ruqaa', latinFont: 'cinzel', weight: 400, size: 34, lineHeight: 1.35, tracking: 0, align: 'center' },
+                  headings: { font: 'aref-ruqaa', latinFont: 'cinzel', weight: 400, size: 27, lineHeight: 1.4, tracking: 0, align: 'center' },
+                  sectionHeadings: { font: 'el-messiri', latinFont: 'cinzel', weight: 600, size: 11, lineHeight: 1.6, tracking: 0.28, align: 'center' },
+                  body: { font: 'tajawal', latinFont: 'tajawal', weight: 400, size: 16, lineHeight: 1.8, tracking: 0, align: 'center' },
+                  buttons: { font: 'el-messiri', latinFont: 'cinzel', weight: 600, size: 15, lineHeight: 1.5, tracking: 0.04, align: 'center' } },
+    css: `
+      /* غلاف شاشة كاملة بصورة واحدة */
+      .inv-page[data-layout="premium"] .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+        padding:clamp(40px,10vw,90px) clamp(22px,6vw,44px) clamp(56px,14vw,120px);position:relative;isolation:isolate}
+      .inv-page[data-layout="premium"] .hero::before{content:'';position:absolute;inset:0;z-index:-2;
+        background-image:var(--cover, linear-gradient(160deg,#2b241d,#4a3d2c 60%,#2b241d));background-size:cover;background-position:center;
+        filter:saturate(.96) brightness(.95)}
+      .inv-page[data-layout="premium"] .hero::after{content:'';position:absolute;inset:0;z-index:-1;
+        background:linear-gradient(to bottom, rgba(20,16,12,.42), rgba(20,16,12,.10) 34%, rgba(20,16,12,.62) 78%, rgba(20,16,12,.82))}
+      .inv-page[data-layout="premium"] .hero .frame{position:absolute;inset:clamp(12px,3.4vw,22px);border:1px solid rgba(232,213,181,.55);
+        border-radius:2px;padding:0;background:transparent;pointer-events:none}
+      .inv-page[data-layout="premium"] .hero .frame::after{display:none}
+      .inv-page[data-layout="premium"] .kicker{color:#e8d5b5;letter-spacing:.28em;font-size:12px;text-transform:uppercase;
+        margin:0 0 clamp(18px,5vw,30px);font-weight:var(--typo-sectionHeadings-weight, 600)}
+      .inv-page[data-layout="premium"] .names{color:#fffdf9;font-size:40px;
+        line-height:1.15;letter-spacing:0;font-weight:400;white-space:normal;max-width:none;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+      .inv-page[data-layout="premium"] .inv{max-width:none;padding:0}
+      .inv-page[data-layout="premium"] .names{display:block}
+      .inv-page[data-layout="premium"] .names span{display:inline}
+      .inv-page[data-layout="premium"] .names em{display:inline;font-size:.4em;color:#e8d5b5;margin:0 .3em;font-style:normal;vertical-align:.1em}
+      @media(max-width:819px){
+        .inv-page[data-layout="premium"] .names{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+        .inv-page[data-layout="premium"] .names span{display:block;white-space:nowrap}
+        .inv-page[data-layout="premium"] .names em{display:block;margin:2px 0;font-size:.34em}
+      }
+      @media(min-width:820px){.inv-page[data-layout="premium"] .names{font-size:min(64px,4.4vw);white-space:nowrap}}
+      .inv-page[data-layout="premium"] .tagline{color:#f4e6ce;font-size:18px;line-height:1.9;margin-top:clamp(16px,4vw,22px);max-width:30em;margin-inline:auto}
+      .inv-page[data-layout="premium"] .rule{margin:clamp(18px,4.6vw,26px) auto;width:min(220px,58%);opacity:.85}
+      .inv-page[data-layout="premium"] .rule span{background:#e8d5b5}
+      .inv-page[data-layout="premium"] .when{color:#e9dec9;font-size:15px;letter-spacing:.02em}
+      .inv-page[data-layout="premium"] .when-date,.inv-page[data-layout="premium"] .when-time{color:#e9dec9}
+
+      /* أقسام: مساحات المرجع */
+      .inv-page[data-layout="premium"] .details,
+      .inv-page[data-layout="premium"] .gallery,
+      .inv-page[data-layout="premium"] .message,
+      .inv-page[data-layout="premium"] .calendar{padding:80px clamp(18px,5vw,32px)}
+      @media(min-width:820px){
+        .inv-page[data-layout="premium"] .details,
+        .inv-page[data-layout="premium"] .gallery,
+        .inv-page[data-layout="premium"] .message,
+        .inv-page[data-layout="premium"] .calendar{padding-block:112px}
+      }
+      /* عمود المحتوى 720px على الديسكتوب */
+      @media(min-width:820px){
+        .inv-page[data-layout="premium"] .details>*,
+        .inv-page[data-layout="premium"] .message>*,
+        .inv-page[data-layout="premium"] .closing>*{max-width:720px;margin-inline:auto}
+      }
+
+      /* العد التنازلي 2×2 */
+      .inv-page[data-layout="premium"] .countdown{display:grid;grid-template-columns:1fr 1fr;gap:12px;
+        box-sizing:border-box;width:100%;max-width:460px;margin:0 auto;
+        padding:80px clamp(18px,5vw,32px)}
+      @media(min-width:820px){.inv-page[data-layout="premium"] .countdown{padding-block:112px}}
+      .inv-page[data-layout="premium"] .countdown .cd{background:#fffdf9;border:1px solid #E8DFD0;border-radius:12px;
+        padding:24px 10px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(43,36,29,.06)}
+      .inv-page[data-layout="premium"] .countdown .cd b{font-family:var(--typo-headings-latin, 'Cinzel', serif);font-weight:var(--typo-headings-weight, 400);font-size:clamp(40px,12vw,48px);
+        line-height:1;color:#2b241d;letter-spacing:0}
+      .inv-page[data-layout="premium"] .countdown .cd span{font-size:13px;color:#6b5e50;margin-top:10px;font-weight:500}
+
+      @media(max-width:819px){
+        .inv-page[data-layout="premium"] .pr-cert-names{display:flex;flex-direction:column;align-items:center;gap:2px}
+        .inv-page[data-layout="premium"] .pr-cert-names span{display:block;white-space:nowrap}
+        .inv-page[data-layout="premium"] .pr-cert-names em{display:block;margin:2px 0;font-size:.42em}
+      }
+
+      /* بطاقة الدعوة كشهادة */
+      .inv-page[data-layout="premium"] .details{background:#f4efe6}
+      .inv-page[data-layout="premium"] .details h2{color:#8c6d3f;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:var(--typo-sectionHeadings-weight, 600);font-family:var(--typo-sectionHeadings-font, 'El Messiri', serif)}
+      .inv-page[data-layout="premium"] .details .venue{font-family:var(--typo-headings-font, 'Aref Ruqaa', serif);font-size:clamp(26px,7.4vw,32px);color:#2b241d;line-height:1.35}
+      .inv-page[data-layout="premium"] .details .addr{color:#6b5e50;font-size:14px}
+      .inv-page[data-layout="premium"] .details .btn{background:#b08d4f;color:#fffdf9;border:1px solid #b08d4f;border-radius:8px;
+        padding:15px 26px;font-size:15px;width:min(360px,100%);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(43,36,29,.06)}
+
+      /* أزرار التقويم كاملة العرض */
+      .inv-page[data-layout="premium"] .calendar{background:#faf7f2}
+      .inv-page[data-layout="premium"] .calendar .actions{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+      .inv-page[data-layout="premium"] .calendar .btn{width:100%;justify-content:center;border-radius:14px;padding:15px 18px;font-size:15px}
+      .inv-page[data-layout="premium"] .calendar .btn.solid{background:#2b241d;color:#faf7f2;border-color:#2b241d}
+
+      /* الحركة: ظهور ناعم ٦٠٠ms مع رفع ١٢px */
+      .inv-page[data-layout="premium"] [data-section]{opacity:0;transform:translateY(12px);
+        transition:opacity .6s ease-out,transform .6s ease-out}
+      .inv-page[data-layout="premium"] [data-section].in{opacity:1;transform:none}
+      .inv-page[data-layout="premium"] .pr-rings,.inv-page[data-layout="premium"] .pr-leaf,
+      .inv-page[data-layout="premium"] .pr-corner{animation:prPulse 9s ease-in-out infinite}
+      @keyframes prPulse{0%,100%{opacity:.55}50%{opacity:.85}}
+      @media(prefers-reduced-motion:reduce){
+        .inv-page[data-layout="premium"] [data-section]{transition:none;opacity:1;transform:none}
+        .inv-page[data-layout="premium"] .pr-rings,.inv-page[data-layout="premium"] .pr-leaf,
+        .inv-page[data-layout="premium"] .pr-corner{animation:none}
+      }
+
+      /* الخاتمة */
+      .inv-page[data-layout="premium"] .closing{border-top:1px solid rgba(140,109,63,.2);padding-top:34px}
+    `,
+    demo: {
+      name1: 'يوسف الشناوي', name2: 'سلمى الشريف',
+      name1_en: 'Youssef', name2_en: 'Saly',
+      starts_at: '2027-02-19T19:00:00+02:00',
+      venue: 'قصر النيل', address: 'الزمالك، القاهرة',
+      map_url: 'https://www.google.com/maps/search/?api=1&query=30.0600,31.2200',
+      cover_url: 'media/photo-1.jpg',
+      media: [
+        { id: 'm1', kind: 'image', url: 'media/photo-2.jpg', position: 0, mime: 'image/jpeg' },
+        { id: 'm2', kind: 'image', url: 'media/photo-1.jpg', position: 1, mime: 'image/jpeg' }
+      ],
+      tagline: 'بقلوب مليانة فرح، بنشارككم أجمل يوم في حياتنا',
+      message: 'ليلة واحدة، وذكرى للعمر.'
+    }
+  }
 ];
 
 window.FH_DEFAULT_SECTIONS = ['hero', 'countdown', 'cover', 'details', 'gallery', 'message', 'calendar', 'closing'];
