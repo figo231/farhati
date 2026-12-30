@@ -140,7 +140,7 @@
   }
 
   /* ---------- ١. الشريط العلوي الثابت ---------- */
-  function buildTopbar(inv) {
+  function buildTopbar(inv, keepToggle) {
     var bar = el('div', 'pr-topbar');
     var names = el('span', 'pr-topbar-names', namesLine(inv));
     var save = el('button', 'pr-save');
@@ -152,7 +152,19 @@
       if (window.FH_CAL) FH_CAL.downloadIcs(inv, isEn() ? 'en' : 'ar');
     };
     bar.appendChild(names);
-    bar.appendChild(save);
+
+    var actions = el('div', 'pr-topbar-actions');
+    actions.appendChild(save);
+
+    /* شيب اللغة بيتنقل جوّه الشريط — بعيد عن الزرار بمسافة 12px */
+    var lang = keepToggle || document.getElementById('langToggle');
+    if (lang) {
+      lang.style.cssText = 'position:static;inset:auto;margin:0;width:34px;height:34px;border-radius:50%;' +
+        'border:1px solid rgba(232,213,181,.5);background:transparent;color:#f0dfbe;' +
+        'backdrop-filter:none;font-size:12px;line-height:1;cursor:pointer;flex:0 0 auto';
+      actions.appendChild(lang);
+    }
+    bar.appendChild(actions);
     document.body.appendChild(bar);
     return bar;
   }
@@ -431,11 +443,22 @@
   }
 
   /* ---------- تجميع ---------- */
+  /* تنظيف أي بلوك بريميوم قديم — بيخلّي الـenhance آمن يتكرر (تغيير اللغة مثلًا) */
+  function clearPremium() {
+    ['.pr-topbar', '.pr-cert', '.pr-share', '.pr-gallery', '.pr-bottom',
+     '.pr-divider', '.pr-cd-note', '.pr-lightbox'].forEach(function (sel) {
+      [].forEach.call(document.querySelectorAll(sel), function (n) { n.remove(); });
+    });
+    document.querySelectorAll('.pr-venue-photo').forEach(function (n) { n.remove(); });
+  }
+
   function enhance(inv) {
-    if (document.body.getAttribute('data-premium') === '1') return;
+    /* شيب اللغة بيتخلق مرة واحدة في boot — بنحتفظ بيه قبل التنظيف ونرجّعه للشريط */
+    var keepToggle = document.getElementById('langToggle');
+    clearPremium();
     document.body.setAttribute('data-premium', '1');
 
-    var topbar = buildTopbar(inv);
+    var topbar = buildTopbar(inv, keepToggle);
     var heroEl = document.querySelector('.hero');
     if (heroEl) { addBranches(heroEl); addCoverOrnament(heroEl, inv); addCorners(heroEl); addGrain(heroEl); }
     addLatinToHero(inv);

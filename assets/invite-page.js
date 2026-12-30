@@ -550,6 +550,7 @@
     if (isPreview) return;
     var btn = document.createElement('button');
     btn.type = 'button';
+    btn.id = 'langToggle';
     btn.textContent = i18n.lang() === 'ar' ? 'EN' : 'ع';
     btn.style.cssText = 'position:fixed;inset-inline-end:14px;top:14px;z-index:50;width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.35);background:rgba(255,255,255,.62);backdrop-filter:blur(6px);font-size:12px;color:#333;';
     btn.onclick = function () {

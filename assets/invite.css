@@ -553,3 +553,8 @@ body[data-premium="1"]{padding-bottom:0}
   .pr-cert-frame .pr-corner.tr{top:20px;inset-inline-end:20px}
   .pr-cert-frame .pr-corner.bl{bottom:20px;inset-inline-start:20px}
   .pr-cert-frame .pr-corner.br{bottom:20px;inset-inline-end:20px}}
+
+/* مجموعة أزرار الشريط العلوي (احفظ الموعد + شيب اللغة) */
+.pr-topbar-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.pr-topbar .pr-topbar-actions #langToggle{position:static!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important}
+.pr-topbar-names{min-width:0}
