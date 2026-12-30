@@ -1,0 +1,1 @@
+Farhati static app.
