@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة · فرحتي</title>
+<meta name="theme-color" content="#15120f">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/invite.css">
+<style id="templateCss"></style>
+<style id="themeOverride"></style>
+</head>
+<body class="inv-page locked">
+
+<div class="open-screen" id="openScreen">
+  <div class="open-inner">
+    <div class="seal" id="seal">♥</div>
+    <div class="open-kicker" id="openKicker">دعوة</div>
+    <div class="open-names" id="openNames"></div>
+    <button class="open-btn" id="openBtn" type="button">افتح الدعوة</button>
+    <div class="open-hint" id="openHint">اضغط عشان تفتح</div>
+  </div>
+</div>
+
+<main class="inv" id="inv" hidden></main>
+
+<button class="music-btn" id="musicBtn" type="button" hidden aria-label="music">♪</button>
+<audio id="audio" loop preload="none"></audio>
+<div class="lightbox" id="lightbox" hidden><img id="lightboxImg" alt=""></div>
+
+<div class="unavailable" id="unavailable" hidden>
+  <div class="box">
+    <div class="brand">فرحتي</div>
+    <div class="glyph">✕</div>
+    <h1 data-i18n="invite.notfound.title">الدعوة مش متاحة</h1>
+    <p data-i18n="invite.notfound.body">اللينك ده متوقف أو مش موجود.</p>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/util.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/seed.js"></script>
+<script src="assets/templates.js"></script>
+<script src="assets/sections.js"></script>
+<script src="assets/calendar.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/invite-page.js"></script>
+</body>
+</html>
