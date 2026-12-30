@@ -358,3 +358,31 @@
 .inv-soc{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.04em;color:var(--muted);text-decoration:none;opacity:.9}
 .inv-soc:hover{color:var(--accent);opacity:1}
 .inv-soc svg{flex:0 0 auto}
+
+/* ============================================================
+   القالب البريميوم — غلاف شاشة كاملة، زخارف خطية، ورق بيتساقط
+   ============================================================ */
+.inv-page[data-layout="premium"] .pr-rings{color:#e8d5b5;margin:0 auto clamp(16px,4.4vw,26px);opacity:.95;animation:prPulse 9s ease-in-out infinite}
+.inv-page[data-layout="premium"] .pr-leaf{position:absolute;top:clamp(10px,3vw,20px);inset-inline-end:clamp(14px,4vw,28px);color:rgba(232,213,181,.7);pointer-events:none}
+.inv-page[data-layout="premium"] .pr-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.inv-page[data-layout="premium"] .pr-petals i{position:absolute;top:-24px;inset-inline-start:var(--x);
+  width:var(--s);height:calc(var(--s) * .72);background:rgba(244,230,206,.62);border-radius:60% 40% 55% 45%;
+  animation:prDrift var(--d) linear infinite;animation-delay:var(--dl);opacity:.85}
+@keyframes prDrift{
+  0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:0}
+  10%{opacity:.85}
+  100%{transform:translate3d(-40px,105vh,0) rotate(220deg);opacity:0}
+}
+@keyframes prPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@media (prefers-reduced-motion: reduce){
+  .inv-page[data-layout="premium"] .pr-petals{display:none}
+  .inv-page[data-layout="premium"] .pr-rings{animation:none}
+}
+
+/* زر الغلاف في القالب البريميوم */
+.inv-page[data-layout="premium"] .pr-cta{margin:clamp(26px,7vw,38px) auto 0;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:15px 30px;border-radius:999px;border:1px solid rgba(232,213,181,.75);
+  background:linear-gradient(180deg,#f0dfbe,#dcc296);color:#2b241d;font-size:15px;font-weight:500;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s ease,box-shadow .2s ease}
+.inv-page[data-layout="premium"] .pr-cta:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,0,0,.32)}
+.inv-page[data-layout="premium"] .pr-cta svg{opacity:.7}

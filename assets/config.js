@@ -16,7 +16,7 @@ window.FH_CONFIG = {
     nameAr: 'فرحتي',
     nameEn: 'Farhati',
     domain: 'farhati.app',           // للعرض بس
-    whatsapp: '+201000000000',       // رقم تجريبي — بيتغيّر من هنا
+    whatsapp: '+201022390517',       // رقم تواصل فرحتي
     email: 'hello@farhati.app'
   },
 

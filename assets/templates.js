@@ -258,6 +258,72 @@ window.FH_TEMPLATES = [
       .inv-page .btn:hover{background:var(--accent);color:#f4efe6}
     `,
     demo: { name1: 'علي حمدي', name2: 'فرح إبراهيم', starts_at: '2027-04-23T19:00:00+02:00', venue: 'قاعة البستان', address: 'مدينة نصر، القاهرة', message: 'هدوء، دفء، وحضوركم.' }
+  },
+  /* 16 — بريميوم: على مستوى المرجع */
+  {
+    id: 'premium-reference', nameAr: 'بريميوم — مستوى المرجع', nameEn: 'Premium — Reference', pairing: 'luxury', layout: 'premium', type: 'wedding',
+    theme: { bg: '#faf7f2', bg2: '#f4efe6', ink: '#2b241d', muted: '#6b5e50', accent: '#8c6d3f', line: 'rgba(140,109,63,.28)', card: '#fffdf9', radius: '18px', anim: 'fade' },
+    typography: { names: { font: 'amiri', latinFont: 'cormorant-garamond', weight: 400, size: 34, lineHeight: 1.2, tracking: 0, align: 'center' },
+                  headings: { font: 'amiri', latinFont: 'cormorant-garamond', weight: 400, size: 28, lineHeight: 1.35, tracking: 0, align: 'center' },
+                  sectionHeadings: { font: 'tajawal', latinFont: 'cormorant-garamond', weight: 500, size: 12, lineHeight: 1.6, tracking: 0.2, align: 'center' },
+                  body: { font: 'tajawal', latinFont: 'tajawal', weight: 400, size: 16, lineHeight: 1.7, tracking: 0, align: 'center' },
+                  buttons: { font: 'tajawal', latinFont: 'tajawal', weight: 500, size: 15, lineHeight: 1.5, tracking: 0, align: 'center' } },
+    css: `
+      /* غلاف شاشة كاملة بصورة واحدة */
+      .inv-page[data-layout="premium"] .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+        padding:clamp(40px,10vw,90px) clamp(22px,6vw,44px) clamp(56px,14vw,120px);position:relative;isolation:isolate}
+      .inv-page[data-layout="premium"] .hero::before{content:'';position:absolute;inset:0;z-index:-2;
+        background-image:var(--cover, linear-gradient(160deg,#2b241d,#4a3d2c 60%,#2b241d));background-size:cover;background-position:center;
+        filter:saturate(.92) brightness(.82)}
+      .inv-page[data-layout="premium"] .hero::after{content:'';position:absolute;inset:0;z-index:-1;
+        background:linear-gradient(to bottom, rgba(20,16,12,.55), rgba(20,16,12,.18) 38%, rgba(20,16,12,.72))}
+      .inv-page[data-layout="premium"] .hero .frame{position:absolute;inset:clamp(12px,3.4vw,22px);border:1px solid rgba(232,213,181,.55);
+        border-radius:2px;padding:0;background:transparent;pointer-events:none}
+      .inv-page[data-layout="premium"] .hero .frame::after{display:none}
+      .inv-page[data-layout="premium"] .kicker{color:#e8d5b5;letter-spacing:.28em;font-size:12.5px;text-transform:uppercase;
+        margin:0 0 clamp(18px,5vw,30px);font-weight:500}
+      .inv-page[data-layout="premium"] .names{color:#fffdf9;font-size:min(calc(var(--typo-names-size,34px) * 1px), 9.4vw);
+        line-height:1.18;letter-spacing:0;font-weight:400;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+      .inv-page[data-layout="premium"] .names em{display:block;font-size:.42em;color:#e8d5b5;margin:6px 0 2px;font-style:normal}
+      .inv-page[data-layout="premium"] .tagline{color:#f4e6ce;font-size:clamp(16px,4.4vw,19px);margin-top:clamp(16px,4vw,22px)}
+      .inv-page[data-layout="premium"] .rule{margin:clamp(18px,4.6vw,26px) auto;width:min(220px,58%);opacity:.85}
+      .inv-page[data-layout="premium"] .rule span{background:#e8d5b5}
+      .inv-page[data-layout="premium"] .when{color:#e9dec9;font-size:13.5px;letter-spacing:.02em}
+      .inv-page[data-layout="premium"] .when-date,.inv-page[data-layout="premium"] .when-time{color:#e9dec9}
+
+      /* أقسام: مساحات المرجع */
+      .inv-page[data-layout="premium"] .details,
+      .inv-page[data-layout="premium"] .gallery,
+      .inv-page[data-layout="premium"] .message,
+      .inv-page[data-layout="premium"] .calendar{padding:clamp(56px,14vw,112px) clamp(18px,5vw,32px)}
+
+      /* العد التنازلي 2×2 */
+      .inv-page[data-layout="premium"] .countdown{display:grid;grid-template-columns:1fr 1fr;gap:12px;
+        box-sizing:border-box;width:100%;max-width:460px;margin:0 auto;
+        padding:clamp(48px,12vw,96px) clamp(18px,5vw,32px)}
+      .inv-page[data-layout="premium"] .countdown .cd{background:#fffdf9;border:1px solid rgba(140,109,63,.24);border-radius:16px;
+        padding:22px 10px 16px;box-shadow:0 6px 22px rgba(43,36,29,.05)}
+      .inv-page[data-layout="premium"] .countdown .cd b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,12vw,52px);
+        line-height:1;color:#2b241d;letter-spacing:0}
+      .inv-page[data-layout="premium"] .countdown .cd span{font-size:13px;color:#6b5e50;margin-top:10px;font-weight:500}
+
+      /* بطاقة الدعوة كشهادة */
+      .inv-page[data-layout="premium"] .details{background:#f4efe6}
+      .inv-page[data-layout="premium"] .details h2{color:#8c6d3f;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:500}
+      .inv-page[data-layout="premium"] .details .venue{font-family:'Amiri',serif;font-size:clamp(26px,7.4vw,32px);color:#2b241d;line-height:1.35}
+      .inv-page[data-layout="premium"] .details .addr{color:#6b5e50;font-size:14px}
+      .inv-page[data-layout="premium"] .details .btn{background:#2b241d;color:#faf7f2;border:0;border-radius:999px;padding:15px 26px;font-size:15px;width:min(360px,100%)}
+
+      /* أزرار التقويم كاملة العرض */
+      .inv-page[data-layout="premium"] .calendar{background:#faf7f2}
+      .inv-page[data-layout="premium"] .calendar .actions{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+      .inv-page[data-layout="premium"] .calendar .btn{width:100%;justify-content:center;border-radius:14px;padding:15px 18px;font-size:15px}
+      .inv-page[data-layout="premium"] .calendar .btn.solid{background:#2b241d;color:#faf7f2;border-color:#2b241d}
+
+      /* الخاتمة */
+      .inv-page[data-layout="premium"] .closing{border-top:1px solid rgba(140,109,63,.2);padding-top:34px}
+    `,
+    demo: { name1: 'يوسف الشناوي', name2: 'سلمى الشريف', starts_at: '2027-02-19T19:00:00+02:00', venue: 'قصر النيل', address: 'الزمالك، القاهرة', message: 'ليلة واحدة، وذكرى للعمر.' }
   }
 ];
 
