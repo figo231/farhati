@@ -142,7 +142,13 @@
   /* ---------- ١. الشريط العلوي الثابت ---------- */
   function buildTopbar(inv, keepToggle) {
     var bar = el('div', 'pr-topbar');
-    var names = el('span', 'pr-topbar-names', namesLine(inv));
+    /* الشريط على الموبايل بيعرض الاسم الأول بس، والديسكتوب الأسماء الكاملة */
+    var first1 = String(inv.name1 || '').trim().split(/\s+/)[0] || '';
+    var first2 = String(inv.name2 || '').trim().split(/\s+/)[0] || '';
+    var shortLine = inv.name2 ? (first1 + ' ' + (isEn() ? '&' : 'و') + ' ' + first2) : first1;
+    var names = el('span', 'pr-topbar-names');
+    names.innerHTML = '<span class="pr-nm-full">' + namesLine(inv) + '</span>' +
+                      '<span class="pr-nm-short">' + shortLine + '</span>';
     var save = el('button', 'pr-save');
     save.type = 'button';
     save.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
