@@ -12,28 +12,31 @@
   a{color:#a4813f}
 </style>
 <script>
-  /* GitHub Pages ما بيعملش توجيه للمسارات على موقع ستاتيك:
-     /farhati/ahmed-sara بيروح هنا، وبنحوّله لصفحة الدعوة بنفس الـ slug.
-     الرابط بيفضل شغال بعد الريفريش لأنه بقى invite.html?slug=... */
+  /* GitHub Pages مابيعملش توجيه للمسارات على موقع ستاتيك.
+     اللينكات دي كلها بتوصل هنا:
+       /farhati/ahmed-sara
+       /farhati/i/ahmed-sara
+       /ahmed-sara            (لو الموقع على الجذر)
+     والقاعدة بسيطة: آخر جزء هو الـ slug، واللي قبله لو اسمه i بيتشال،
+     والباقي هو جذر الموقع اللي فيه invite.html. */
   (function () {
-    var path = location.pathname.replace(/\/+$/, '');
-    var parts = path.split('/').filter(Boolean);
+    var parts = location.pathname.split('/').filter(Boolean);
     var last = parts.length ? parts[parts.length - 1] : '';
-    var reserved = ['farhati', 'index.html', 'admin.html', 'invite.html', '404.html', ''];
-    var base = location.origin + '/' + (parts[0] && parts[0] !== 'index.html' ? parts[0] + '/' : '');
+    var reserved = ['farhati', 'index.html', 'admin.html', 'invite.html', '404.html'];
 
-    if (last && reserved.indexOf(last) === -1 && last.indexOf('.') === -1) {
-      var target = base + 'invite.html?slug=' + encodeURIComponent(decodeURIComponent(last));
-      document.write('<meta http-equiv="refresh" content="0;url=' + target + '">');
-      location.replace(target);
+    if (!last || reserved.indexOf(last) !== -1 || last.indexOf('.') !== -1) {
+      // مفيش slug — نروح للصفحة الرئيسية على نفس المستوى
+      var dir = parts.length && reserved.indexOf(parts[0]) === -1 ? '/' + parts[0] + '/' : '/';
+      if (parts.length && reserved.indexOf(parts[0]) === -1 && parts[0] === 'farhati') dir = '/' + parts[0] + '/';
+      location.replace(dir + 'index.html');
       return;
     }
-    document.addEventListener('DOMContentLoaded', function () {
-      var a = document.createElement('a');
-      a.href = base + 'index.html';
-      a.textContent = 'الصفحة الرئيسية';
-      document.querySelector('.box').appendChild(a);
-    });
+
+    var slug = decodeURIComponent(last);
+    parts.pop();
+    if (parts.length && parts[parts.length - 1] === 'i') parts.pop();
+    var base = '/' + (parts.length ? parts.join('/') + '/' : '');
+    location.replace(base + 'invite.html?slug=' + encodeURIComponent(slug));
   })();
 </script>
 </head>
